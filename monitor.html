@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>BOYUE PACK · 邮件监控台</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#0b1220;--panel:#121c2e;--panel2:#16223a;--line:#22304b;--txt:#e8eef7;--dim:#8fa3c0;--dim2:#5f7392;--blue:#4b8ef7;--cyan:#22d3ee;--green:#2ec27e;--amber:#f5a524;--red:#f0506e;--violet:#9d7bf5}
+  body{background:radial-gradient(1200px 600px at 12% -8%,#17284a 0%,transparent 60%),radial-gradient(900px 500px at 92% 0%,#12303a 0%,transparent 55%),var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding:26px 22px 46px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto}
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#4b8ef7,#22d3ee);display:grid;place-items:center;font-weight:800;font-size:15px;color:#06121f}
+  h1{font-size:19px;font-weight:650}
+  .sub{font-size:12.5px;color:var(--dim);margin-top:3px}
+  .live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#9fe3c1;background:rgba(46,194,126,.1);border:1px solid rgba(46,194,126,.28);padding:6px 11px;border-radius:20px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(46,194,126,.16);animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.45}}
+  .grid-kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+  .kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:15px;position:relative;overflow:hidden}
+  .kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--blue)}
+  .kpi.g:before{background:var(--green)}.kpi.a:before{background:var(--amber)}.kpi.r:before{background:var(--red)}.kpi.v:before{background:var(--violet)}
+  .kpi .lab{font-size:11.5px;color:var(--dim)}
+  .kpi .val{font-size:27px;font-weight:700;margin-top:7px;font-variant-numeric:tabular-nums}
+  .kpi .val small{font-size:13px;color:var(--dim);margin-left:3px}
+  .kpi .note{font-size:11.5px;color:var(--dim2);margin-top:6px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{font-size:13.5px;font-weight:600;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+  .card h2 .tag{font-size:10.5px;color:var(--dim);font-weight:400;border:1px solid var(--line);padding:2px 7px;border-radius:5px}
+  .row2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:14px}
+  .chart{display:flex;align-items:flex-end;gap:9px;height:168px;padding-top:8px}
+  .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .bar{width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#4b8ef7,#2e63c4);position:relative}
+  .bar.zero{background:rgba(240,80,110,.16);border:1px dashed rgba(240,80,110,.5)}
+  .bar.today{background:linear-gradient(180deg,#22d3ee,#1996ad)}
+  .bar span{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:11px;color:var(--dim)}
+  .xlab{font-size:10.5px;color:var(--dim2);margin-top:7px;white-space:nowrap}
+  .xlab.hot{color:var(--cyan)}.xlab.miss{color:var(--red)}
+  .srow{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12px}
+  .srow .nm{width:92px;color:var(--dim)}
+  .track{flex:1;height:8px;border-radius:5px;background:#0d1626;overflow:hidden}
+  .fill{height:100%;border-radius:5px}
+  .srow .num{width:44px;text-align:right;font-variant-numeric:tabular-nums;color:#c9d7ea}
+  .lead{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(34,48,75,.9)}
+  .lead:last-child{border:0;padding-bottom:0}
+  .badge{font-size:10.5px;padding:3px 8px;border-radius:6px;height:21px;display:inline-flex;align-items:center;font-weight:600;white-space:nowrap}
+  .b-hot{background:rgba(46,194,126,.14);color:#66e0a8;border:1px solid rgba(46,194,126,.35)}
+  .b-warm{background:rgba(245,165,36,.13);color:#ffc460;border:1px solid rgba(245,165,36,.33)}
+  .b-no{background:rgba(240,80,110,.12);color:#ff8ba2;border:1px solid rgba(240,80,110,.32)}
+  .lead .who{font-size:12.8px;font-weight:600}
+  .lead .what{font-size:11.5px;color:var(--dim);margin-top:3px;line-height:1.55}
+  .lead .when{font-size:11px;color:var(--dim2);white-space:nowrap}
+  .tl{display:flex;gap:6px}
+  .slot{flex:1;text-align:center;border-radius:9px;padding:10px 4px 9px;border:1px solid var(--line);background:#0e1829}
+  .slot .t{font-size:12px;font-weight:600}
+  .slot .s{font-size:10px;margin-top:4px}
+  .slot.ok{border-color:rgba(46,194,126,.4);background:rgba(46,194,126,.08)}.slot.ok .s{color:#6fe0a9}
+  .slot.run{border-color:rgba(75,142,247,.45);background:rgba(75,142,247,.1)}.slot.run .s{color:#8ab8ff}
+  .slot.wait .s{color:var(--dim2)}
+  .slot.fail{border-color:rgba(240,80,110,.45);background:rgba(240,80,110,.1)}.slot.fail .s{color:#ff8ba2}
+  .risk{display:flex;gap:10px;padding:10px 12px;border-radius:10px;background:#0e1829;border:1px solid var(--line);margin-bottom:9px}
+  .risk i{font-style:normal;font-size:12px;width:18px;flex:none}
+  .risk .tx{font-size:12px;line-height:1.6;color:#cfdcf0}
+  .risk .tx b{color:#fff}.risk .tx em{font-style:normal;color:var(--dim)}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{text-align:left;color:var(--dim);font-weight:500;font-size:11.5px;padding:0 0 9px}
+  td{padding:7px 0;border-top:1px dashed rgba(34,48,75,.85);color:#d3e0f2}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;color:#fff;width:56px}
+  .track2{height:6px;border-radius:4px;background:#0d1626;overflow:hidden;min-width:60px}
+  footer{margin-top:18px;font-size:11px;color:var(--dim2);line-height:1.8;text-align:center}
+  @media(max-width:900px){.grid-kpi{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}.chart{gap:5px}.xlab{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark">BY</div>
+      <div><h1>BOYUE PACK · 邮件监控台</h1>
+      <div class="sub">数据刷新于 2026-12-01 20:51 (CST) · 每 30 分钟自动重建</div></div>
+    </div>
+    <div class="live"><span class="dot"></span>在线监控中</div>
+  </header>
+
+  <div class="grid-kpi">
+    <div class="kpi"><div class="lab">累计触达</div><div class="val">931<small>家</small></div><div class="note">未发 135 条</div></div>
+    <div class="kpi r"><div class="lab">退信率</div><div class="val">2.6<small>%</small></div><div class="note">21 封硬退 / 红线 3%</div></div>
+    <div class="kpi g"><div class="lab">真实询盘</div><div class="val">2<small>家</small></div><div class="note">人工甄别后口径</div></div>
+    <div class="kpi a"><div class="lab">今日发送</div><div class="val">53<small>/60</small></div><div class="note">按六段节奏累计</div></div>
+    <div class="kpi v"><div class="lab">可用线索库存</div><div class="val">135<small>条</small></div><div class="note">带 hook 可直接发</div></div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <h2>每日发信量 <span class="tag">近 11 天</span></h2>
+      <div class="chart"><div class="col"><div class="bar " style="height:97%"><span>60</span></div><div class="xlab">11-21</div></div><div class="col"><div class="bar " style="height:100%"><span>62</span></div><div class="xlab">11-22</div></div><div class="col"><div class="bar " style="height:97%"><span>60</span></div><div class="xlab">11-23</div></div><div class="col"><div class="bar " style="height:95%"><span>59</span></div><div class="xlab">11-24</div></div><div class="col"><div class="bar " style="height:95%"><span>59</span></div><div class="xlab">11-25</div></div><div class="col"><div class="bar " style="height:97%"><span>60</span></div><div class="xlab">11-26</div></div><div class="col"><div class="bar " style="height:97%"><span>60</span></div><div class="xlab">11-27</div></div><div class="col"><div class="bar " style="height:97%"><span>60</span></div><div class="xlab">11-28</div></div><div class="col"><div class="bar zero" style="height:6%"><span>0</span></div><div class="xlab miss">11-29</div></div><div class="col"><div class="bar " style="height:98%"><span>61</span></div><div class="xlab">11-30</div></div><div class="col"><div class="bar today" style="height:85%"><span>53</span></div><div class="xlab hot">12-01</div></div></div>
+    </div>
+    <div class="card">
+      <h2>线索库状态分布 <span class="tag">931 条</span></h2>
+      <div class="srow"><div class="nm">已发待跟</div><div class="track"><div class="fill" style="width:100%;background:#4b8ef7"></div></div><div class="num">698</div></div><div class="srow"><div class="nm">未发库存</div><div class="track"><div class="fill" style="width:15%;background:#9d7bf5"></div></div><div class="num">135</div></div><div class="srow"><div class="nm">人工/询盘</div><div class="track"><div class="fill" style="width:2%;background:#2ec27e"></div></div><div class="num">22</div></div><div class="srow"><div class="nm">自动回复</div><div class="track"><div class="fill" style="width:2%;background:#22d3ee"></div></div><div class="num">17</div></div><div class="srow"><div class="nm">已退信</div><div class="track"><div class="fill" style="width:2%;background:#f0506e"></div></div><div class="num">21</div></div><div class="srow"><div class="nm">跟进中</div><div class="track"><div class="fill" style="width:4%;background:#f5a524"></div></div><div class="num">34</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <h2>今日发信时间轴 <span class="tag">6 段 / 60 封日目标</span></h2>
+    <div class="tl"><div class="slot ok"><div class="t">10:00</div><div class="s">✓ 已发</div></div><div class="slot ok"><div class="t">11:30</div><div class="s">✓ 已发</div></div><div class="slot ok"><div class="t">13:00</div><div class="s">✓ 已发</div></div><div class="slot ok"><div class="t">14:30</div><div class="s">✓ 已发</div></div><div class="slot ok"><div class="t">16:30</div><div class="s">✓ 已发</div></div><div class="slot ok"><div class="t">18:00</div><div class="s">✓ 已发</div></div></div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <h2>询盘与关键回复 <span class="tag">人工甄别</span></h2>
+      <div class="lead"><div class="badge b-hot">询盘</div><div style="flex:1"><div class="who">CaAmo Coffee <span style="color:var(--dim2);font-weight:400;font-size:11px">· sales@caamo.coffee</span></div><div class="what">source: https://caamo.coffee; auto-harvested 2026-11-22 sent-by:sale@boyuepackaging.com auto:reply: auto:quote-request:1kg-black-matte-bags-stefan-sle</div></div><div class="when">2026-11-24</div></div><div class="lead"><div class="badge b-hot">询盘</div><div style="flex:1"><div class="who">Salsa de Barcelona <span style="color:var(--dim2);font-weight:400;font-size:11px">· info@salsadebarcelona.com</span></div><div class="what">source: https://salsadebarcelona.com; auto-harvested 2026-11-26 sent-by:sale04@boyuepackaging.com auto:reply:</div></div><div class="when">2026-11-27</div></div>
+      <div class="lead"><div class="badge b-no">婉拒</div><div style="flex:1"><div class="who">Mika & Sammy's Gourmet Pet Treats <span style="color:var(--dim2);font-weight:400;font-size:11px">· info@mikaandsammys.com</span></div><div class="what">source: https://mikaandsammys.com/about-us; named: Erik Sanders, founder (site states 'led by founder and dog lover Erik Sanders'); curated hook 2026-</div></div><div class="when">2026-11-24</div></div><div class="lead"><div class="badge b-no">婉拒</div><div style="flex:1"><div class="who">Mecca Coffee <span style="color:var(--dim2);font-weight:400;font-size:11px">· marketing@meccacoffee.com.au</span></div><div class="what">source: https://meccacoffee.com.au; auto-harvested 2026-11-22 sent-by:sale02@boyuepackaging.com auto:reply: auto:declined:not-needed-new-supplier-stag</div></div><div class="when">2026-11-24</div></div><div class="lead"><div class="badge b-no">婉拒</div><div style="flex:1"><div class="who">Halo Artisan Skin Care <span style="color:var(--dim2);font-weight:400;font-size:11px">· Stacie@halosoap.com</span></div><div class="what">source: https://halosoap.com; verified 2026-11-30; email published on site page sent-by:sale01@boyuepackaging.com auto:reply: | negative reply 2026-12</div></div><div class="when">2026-12-01</div></div>
+      <div class="lead"><div class="badge b-warm">待核</div><div style="flex:1"><div class="who">Lune & Wild <span style="color:var(--dim2);font-weight:400;font-size:11px">· orders@luneandwild.co.uk</span></div><div class="what">source: https://luneandwild.co.uk/pages/contact-us; auto-harvested 2026-11-17 hook:manual-1117 | named: eu-startups/Retail Times: founded 2021 by cous</div></div><div class="when">2026-11-25</div></div><div class="lead"><div class="badge b-warm">待核</div><div style="flex:1"><div class="who">Typhoo Tea <span style="color:var(--dim2);font-weight:400;font-size:11px">· support@typhoo.co.uk</span></div><div class="what">source: https://typhoo.co.uk/pages/contact; auto-harvested 2026-11-20 sent-by:sale@boyuepackaging.com auto:autoreply-see-inbox inbox-audit-2026-11-23:</div></div><div class="when">2026-11-25</div></div><div class="lead"><div class="badge b-warm">待核</div><div style="flex:1"><div class="who">Verve Coffee Roasters <span style="color:var(--dim2);font-weight:400;font-size:11px">· donations@vervecoffee.com</span></div><div class="what">source: https://vervecoffee.com/pages/contact; auto-harvested 2026-11-20 | flag: 捐赠/公益邮箱，非采购口，建议人工复核 sent-by:sale@boyuepackaging.com auto:reply:</div></div><div class="when">2026-11-30</div></div><div class="lead"><div class="badge b-warm">待核</div><div style="flex:1"><div class="who">Black Oak Coffee Roasters <span style="color:var(--dim2);font-weight:400;font-size:11px">· community@blackoakcoffee.com</span></div><div class="what">source: https://blackoakcoffee.com/pages/contact; auto-harvested 2026-11-20 sent-by:sale03@boyuepackaging.com auto:autoreply: inbox-audit-2026-11-23:a</div></div><div class="when">2026-11-25</div></div><div class="lead"><div class="badge b-warm">待核</div><div style="flex:1"><div class="who">Open Farm <span style="color:var(--dim2);font-weight:400;font-size:11px">· support@openfarmpet.com</span></div><div class="what">source: https://openfarmpet.com; auto-harvested 2026-11-20 sent-by:manager@boyuepackaging.com auto:autoreply-see-inbox inbox-audit-2026-11-23:auto-rec</div></div><div class="when">2026-11-25</div></div><div class="lead"><div class="badge b-warm">待核</div><div style="flex:1"><div class="who">Protein Works <span style="color:var(--dim2);font-weight:400;font-size:11px">· helpdesk@theproteinworks.com</span></div><div class="what">source: https://theproteinworks.com; auto-harvested 2026-11-20 sent-by:sale01@boyuepackaging.com auto:autoreply-see-inbox inbox-audit-2026-11-23:auto-</div></div><div class="when">2026-11-25</div></div>
+    </div>
+    <div class="card">
+      <h2>风险与待办 <span class="tag">自动跟踪</span></h2>
+      <div class="risk"><i>🔴</i><div class="tx"><b>发信链路单点。</b><br><em>六段依赖云定时任务 dispatch，无自动兜底；断档当天不会自动补发。</em></div></div>
+      <div class="risk"><i>🟠</i><div class="tx"><b>线索库存预警。</b><br><em>带 hook 可用 135 条，按 60/日消耗，需补充到 60~80 条/天。</em></div></div>
+      <div class="risk"><i>🟡</i><div class="tx"><b>询盘待回复。</b><br><em>询盘客户需在 48 小时内回参数与报价，避免冷却。</em></div></div>
+      <div class="risk"><i>🟢</i><div class="tx"><b>询盘表单。</b><br><em>FormSubmit 链路已核验，测试提交可到达 manager 收件箱。</em></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>线索品类分布 <span class="tag">按目标行业</span></h2>
+    <table><tr><th style="width:170px">品类</th><th>占比</th><th style="text-align:right;width:56px">数量</th></tr><tr><td>coffee</td><td><div class="track2"><div class="fill" style="width:100%;background:#4b8ef7"></div></div></td><td class="n">247</td></tr><tr><td>snack</td><td><div class="track2"><div class="fill" style="width:55%;background:#22d3ee"></div></div></td><td class="n">135</td></tr><tr><td>bakery</td><td><div class="track2"><div class="fill" style="width:43%;background:#9d7bf5"></div></div></td><td class="n">107</td></tr><tr><td>pet_treat</td><td><div class="track2"><div class="fill" style="width:34%;background:#2ec27e"></div></div></td><td class="n">83</td></tr><tr><td>sauce_spout</td><td><div class="track2"><div class="fill" style="width:28%;background:#f5a524"></div></div></td><td class="n">68</td></tr><tr><td>pet_food</td><td><div class="track2"><div class="fill" style="width:26%;background:#2ec27e"></div></div></td><td class="n">65</td></tr><tr><td>tea</td><td><div class="track2"><div class="fill" style="width:19%;background:#f5a524"></div></div></td><td class="n">47</td></tr><tr><td>personal_care</td><td><div class="track2"><div class="fill" style="width:15%;background:#5f7392"></div></div></td><td class="n">36</td></tr><tr><td>spice</td><td><div class="track2"><div class="fill" style="width:13%;background:#5f7392"></div></div></td><td class="n">32</td></tr></table>
+    <div style="font-size:11.5px;color:var(--dim2);margin-top:12px">市场分布：EU 258 / UK 222 / US 199 / CA 89 / AU 63 / SEA 61</div>
+  </div>
+
+  <footer>
+    BOYUE PACK · 青岛博岳商贸有限公司 &nbsp;|&nbsp; 数据源：leads.csv 快照 + GitHub Actions 运行记录<br>
+    本页为定时自动重建的静态快照，非秒级实时；以 leads.csv 状态字段为准。
+  </footer>
+</div>
+</body>
+</html>
