@@ -22,6 +22,13 @@
       send('whatsapp_click', { page_path: location.pathname, source: 'floating_or_page' });
     } else if (href.indexOf('mailto:') > -1) {
       send('email_click', { page_path: location.pathname });
+    } else if (href.indexOf('contact.html') > -1) {
+      // quote_request and form_submit are different things: this counts the
+      // intent (opening the quote form), form_submit counts a completed send.
+      send('quote_request', {
+        page_path: location.pathname,
+        label: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40)
+      });
     }
   }, true);
 
