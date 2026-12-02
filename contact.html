@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
   <link rel="apple-touch-icon" href="images/favicon-128.png">
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
   <!-- GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9BLTFH1L7F"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-9BLTFH1L7F');</script>
@@ -80,8 +80,8 @@
     <div class="container">
       <div class="tb-left">Flexible Packaging Supplier · Qingdao, Shandong, China</div>
       <div class="tb-right">
-        <a href="mailto:manager@boyuepackaging.com">manager@boyuepackaging.com</a>
-        <a href="https://wa.me/8615318723890">WhatsApp +86 15318723890</a>
+        <a href="mailto:manager@boyuepackaging.com?subject=Inquiry%3A%20General%20Inquiry&body=Hi%2C%0A%0AI%27d%20like%20a%20quote%20for%20General%20Inquiry.%0APage%3A%20https%3A%2F%2Fboyuepackaging.com%2Fcontact.html%0A%0ASize%20%2F%20fill%20weight%3A%0AQuantity%3A%0AMaterial%20preference%3A%0ADestination%20country%3A%0A%0AThanks.">manager@boyuepackaging.com</a>
+        <a href="https://wa.me/8615318723890?text=Hi%2C%20I%27m%20interested%20in%20General%20Inquiry.%20Page%3A%20https%3A%2F%2Fboyuepackaging.com%2Fcontact.html">WhatsApp +86 15318723890</a>
       </div>
     </div>
   </div>
@@ -96,8 +96,8 @@
         <a href="manufacturing.html">Manufacturing</a>
         <a href="about.html">About Us</a>
         <a href="quality.html">Quality</a>
-        <a href="contact.html" class="active">Contact</a>
-        <a class="btn orange sm nav-cta" href="contact.html">Get a Quote</a>
+        <a href="contact.html?p=contact" class="active">Contact</a>
+        <a class="btn orange sm nav-cta" href="contact.html?p=contact">Get a Quote</a>
       </nav>
     </div>
   </header>
@@ -116,11 +116,11 @@
       <div class="contact-info">
         <div class="info-card">
           <h4>Email</h4>
-          <p><a href="mailto:manager@boyuepackaging.com">manager@boyuepackaging.com</a></p>
+          <p><a href="mailto:manager@boyuepackaging.com?subject=Inquiry%3A%20General%20Inquiry&body=Hi%2C%0A%0AI%27d%20like%20a%20quote%20for%20General%20Inquiry.%0APage%3A%20https%3A%2F%2Fboyuepackaging.com%2Fcontact.html%0A%0ASize%20%2F%20fill%20weight%3A%0AQuantity%3A%0AMaterial%20preference%3A%0ADestination%20country%3A%0A%0AThanks.">manager@boyuepackaging.com</a></p>
         </div>
         <div class="info-card">
           <h4>WhatsApp</h4>
-          <p><a href="https://wa.me/8615318723890">+86 15318723890</a></p>
+          <p><a href="https://wa.me/8615318723890?text=Hi%2C%20I%27m%20interested%20in%20General%20Inquiry.%20Page%3A%20https%3A%2F%2Fboyuepackaging.com%2Fcontact.html">+86 15318723890</a></p>
         </div>
         <div class="info-card">
           <h4>Location</h4>
@@ -129,8 +129,8 @@
       </div>
 
       <div class="notice">
-        For a faster reply, email <a href="mailto:manager@boyuepackaging.com">manager@boyuepackaging.com</a>
-        or message us on <a href="https://wa.me/8615318723890">WhatsApp: +86 15318723890</a>.
+        For a faster reply, email <a href="mailto:manager@boyuepackaging.com?subject=Inquiry%3A%20General%20Inquiry&body=Hi%2C%0A%0AI%27d%20like%20a%20quote%20for%20General%20Inquiry.%0APage%3A%20https%3A%2F%2Fboyuepackaging.com%2Fcontact.html%0A%0ASize%20%2F%20fill%20weight%3A%0AQuantity%3A%0AMaterial%20preference%3A%0ADestination%20country%3A%0A%0AThanks.">manager@boyuepackaging.com</a>
+        or message us on <a href="https://wa.me/8615318723890?text=Hi%2C%20I%27m%20interested%20in%20General%20Inquiry.%20Page%3A%20https%3A%2F%2Fboyuepackaging.com%2Fcontact.html">WhatsApp: +86 15318723890</a>.
         If the form does not reach us, please contact us through either channel above.
       </div>
 
@@ -140,6 +140,7 @@
           <input type="hidden" name="_subject" value="New inquiry from Boyue Pack website">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://boyuepackaging.com/contact.html?sent=1">
+          <p style="font-size:13px;color:var(--muted);margin:0 0 4px">Name, email and a rough size or quantity are enough for a price. Everything else can wait until we reply.</p>
 
           <div class="form-grid">
             <div class="form-row">
@@ -147,7 +148,7 @@
               <input type="text" id="name" name="name" required>
             </div>
             <div class="form-row">
-              <label for="company">Company Name</label>
+              <label for="company">Company Name <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
               <input type="text" id="company" name="company">
             </div>
           </div>
@@ -158,13 +159,13 @@
               <input type="email" id="email" name="email" required>
             </div>
             <div class="form-row">
-              <label for="country">Country</label>
+              <label for="country">Country <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
               <input type="text" id="country" name="country">
             </div>
           </div>
 
           <div class="form-row">
-            <label for="product">Product Type</label>
+            <label for="product">Product Type <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
             <select id="product" name="product">
               <option value="">Please select</option>
               <option>Coffee Bags</option>
@@ -185,17 +186,17 @@
 
           <div class="form-grid">
             <div class="form-row">
-              <label for="size">Bag Size</label>
+              <label for="size">Bag Size <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
               <input type="text" id="size" name="size" placeholder="e.g. 150 × 220 mm, 250 g, 15 kg">
             </div>
             <div class="form-row">
-              <label for="quantity">Order Quantity</label>
+              <label for="quantity">Order Quantity <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
               <input type="text" id="quantity" name="quantity" placeholder="e.g. 1,000 pcs / 5,000 pcs">
             </div>
           </div>
 
           <div class="form-row">
-            <label for="material">Material Structure</label>
+            <label for="material">Material Structure <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
             <select id="material" name="material">
               <option value="">Please select (or describe in requirements)</option>
               <option>PET / PE</option>
@@ -211,17 +212,17 @@
 
           <div class="form-grid">
             <div class="form-row">
-              <label for="thickness">Thickness</label>
+              <label for="thickness">Thickness <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
               <input type="text" id="thickness" name="thickness" placeholder="e.g. 100 µm total, or PET12/PE80">
             </div>
             <div class="form-row">
-              <label for="market">Target Market</label>
+              <label for="market">Target Market <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
               <input type="text" id="market" name="target_market" placeholder="e.g. Germany / USA / UAE">
             </div>
           </div>
 
           <div class="form-row">
-            <label for="printing">Printing Requirements</label>
+            <label for="printing">Printing Requirements <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
             <select id="printing" name="printing">
               <option value="">Please select</option>
               <option>Digital printing (short run, small quantity)</option>
@@ -231,7 +232,7 @@
           </div>
 
           <div class="form-row">
-            <label for="requirements">Additional Requirements</label>
+            <label for="requirements">Additional Requirements <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
             <textarea id="requirements" name="requirements" placeholder="Product content, features (zipper, spout, valve, window, handle), artwork, colors, target market, lead time, etc."></textarea>
           </div>
 
@@ -344,7 +345,7 @@
           <p><a href="manufacturing.html">Manufacturing</a></p>
           <p><a href="about.html">About Us</a></p>
           <p><a href="quality.html">Quality</a></p>
-          <p><a href="contact.html">Contact</a></p>
+          <p><a href="contact.html?p=contact">Contact</a></p>
           <p><a href="products.html#guides">Buying Guides</a></p>
         </div>
         <div>
@@ -367,8 +368,8 @@
         </div>
         <div>
           <h4>Contact</h4>
-          <p><a href="mailto:manager@boyuepackaging.com">manager@boyuepackaging.com</a></p>
-          <p><a href="https://wa.me/8615318723890">WhatsApp: +86 15318723890</a></p>
+          <p><a href="mailto:manager@boyuepackaging.com?subject=Inquiry%3A%20General%20Inquiry&body=Hi%2C%0A%0AI%27d%20like%20a%20quote%20for%20General%20Inquiry.%0APage%3A%20https%3A%2F%2Fboyuepackaging.com%2Fcontact.html%0A%0ASize%20%2F%20fill%20weight%3A%0AQuantity%3A%0AMaterial%20preference%3A%0ADestination%20country%3A%0A%0AThanks.">manager@boyuepackaging.com</a></p>
+          <p><a href="https://wa.me/8615318723890?text=Hi%2C%20I%27m%20interested%20in%20General%20Inquiry.%20Page%3A%20https%3A%2F%2Fboyuepackaging.com%2Fcontact.html">WhatsApp: +86 15318723890</a></p>
           <p>Licang District, Qingdao, Shandong, China</p>
         </div>
       </div>
@@ -382,10 +383,11 @@
     </div>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/8615318723890" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+  <a class="wa-float" href="https://wa.me/8615318723890?text=Hi%2C%20I%27m%20interested%20in%20General%20Inquiry.%20Page%3A%20https%3A%2F%2Fboyuepackaging.com%2Fcontact.html" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
     <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.9 5 2.5 7L5.5 29l7.3-1.9c1.6.9 3.4 1.3 5.2 1.3 6.6 0 12-5.3 12-11.9C30 8.3 22.6 3 16 3zm0 21.8c-1.7 0-3.3-.4-4.7-1.3l-.3-.2-4.3 1.1 1.1-4.2-.3-.3c-1.4-1.7-2.2-3.8-2.2-6C5.3 9.5 10.1 5 16 5c5.9 0 10.7 4.5 10.7 10.2S21.9 24.8 16 24.8zm5.9-7.2c-.3-.1-1.9-.9-2.2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.4-.5-2.6-1.6-.9-.8-1.6-1.8-1.8-2.1-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.6-.3z"/></svg>
   </a>
   <script src="js/main.js"></script>
+  <script src="js/inquiry.js"></script>
   <script src="js/track.js"></script>
 </body>
 </html>

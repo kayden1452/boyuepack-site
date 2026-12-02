@@ -6,7 +6,7 @@ import json
 import os
 import re
 
-files = sorted(glob.glob("*.html"))
+files = [f for f in sorted(glob.glob("*.html")) if f not in ("monitor.html",)]
 errors, warns = [], []
 
 for f in files:

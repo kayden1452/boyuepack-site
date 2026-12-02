@@ -288,4 +288,6 @@ footer{background:var(--navy-dark);color:#cbd5e1;padding:48px 0 0;margin-top:48p
   .section-title{font-size:24px}
   .footer-grid{grid-template-columns:1fr}
   .hero-chips{flex-wrap:wrap}
+  .btn.sm{min-height:44px;padding:12px 20px;font-size:15px;display:inline-flex;align-items:center}
+  .wa-float{bottom:16px;right:16px}
 }
