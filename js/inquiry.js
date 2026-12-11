@@ -76,7 +76,9 @@
   var sizeField = document.getElementById("size");
   if (sizeField && sizeField.value === "") sizeField.focus();
 
+  // Page-view of the pre-filled quote form: an intent signal, not a lead.
+  // A lead is only counted after a successful submission (form.js).
   if (window.gtag) {
-    window.gtag("event", "quote_request", { page_path: "/contact.html", product: product });
+    window.gtag("event", "quote_form_view", { page_path: "/contact.html", product: product });
   }
 })();

@@ -1,4 +1,13 @@
-/* BOYUE PACK — GA4 conversion tracking (whatsapp / email / inquiry form) */
+/* BOYUE PACK — GA4 event tracking.
+ *
+ * Rules this file enforces:
+ *  - A form click is never a lead. `generate_lead` is fired by form.js only
+ *    after the relay has accepted the submission.
+ *  - Outbound WhatsApp and email clicks are counted once per click, with a
+ *    short de-dupe window so a touch device cannot double count them.
+ *  - A click on a "Request a quote" link is navigation intent, recorded as
+ *    quote_cta_click, not as a lead.
+ */
 (function () {
   function send(name, params) {
     try {
@@ -7,6 +16,17 @@
       params.transport_type = 'beacon';
       gtag('event', name, params);
     } catch (e) {}
+  }
+
+  // Guard against one physical click being counted twice (pointer + click on
+  // touch devices, or a listener re-bound after a bfcache restore).
+  var lastClick = { key: '', at: 0 };
+  function once(key) {
+    var now = Date.now();
+    if (lastClick.key === key && now - lastClick.at < 700) return false;
+    lastClick.key = key;
+    lastClick.at = now;
+    return true;
   }
 
   document.addEventListener('click', function (ev) {
@@ -19,59 +39,19 @@
     if (!a) return;
     var href = a.getAttribute('href') || '';
     if (href.indexOf('wa.me') > -1 || href.indexOf('api.whatsapp.com') > -1) {
+      if (!once('wa:' + href)) return;
       send('whatsapp_click', { page_path: location.pathname, source: 'floating_or_page' });
     } else if (href.indexOf('mailto:') > -1) {
+      if (!once('mail:' + href)) return;
       send('email_click', { page_path: location.pathname });
     } else if (href.indexOf('contact.html') > -1) {
-      // quote_request and form_submit are different things: this counts the
-      // intent (opening the quote form), form_submit counts a completed send.
-      send('quote_request', {
+      if (!once('cta:' + href)) return;
+      send('quote_cta_click', {
         page_path: location.pathname,
         label: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40)
       });
     }
   }, true);
-
-  var forms = document.querySelectorAll('form');
-  for (var i = 0; i < forms.length; i++) {
-    (function (form) {
-      form.addEventListener('submit', function (ev) {
-        if (form.getAttribute('data-ga-tracked') === '1') return;
-        form.setAttribute('data-ga-tracked', '1');
-        // AJAX-handled forms (data-ajax="1") send their own request in form.js;
-        // do not force a native page navigation here.
-        if (form.getAttribute('data-ajax') === '1') {
-          try {
-            gtag('event', 'form_submit', {
-              form_name: 'inquiry',
-              page_path: location.pathname,
-              transport_type: 'beacon'
-            });
-          } catch (e) {}
-          return;
-        }
-        ev.preventDefault();
-        var sent = false;
-        var proceed = function () {
-          if (sent) return;
-          sent = true;
-          form.submit();
-        };
-        try {
-          gtag('event', 'form_submit', {
-            form_name: 'inquiry',
-            page_path: location.pathname,
-            transport_type: 'beacon',
-            event_callback: proceed,
-            event_timeout: 800
-          });
-          setTimeout(proceed, 600);
-        } catch (e) {
-          proceed();
-        }
-      });
-    })(forms[i]);
-  }
 
   try {
     if (location.search.indexOf('utm_') > -1) {

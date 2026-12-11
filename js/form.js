@@ -78,6 +78,24 @@
     fallback.style.display = '';
   }
 
+  // One lead event per successful submission, per page load.
+  // Only called after the form has actually been accepted by the relay.
+  function trackLead(form) {
+    if (form.getAttribute('data-lead-sent') === '1') return;
+    form.setAttribute('data-lead-sent', '1');
+    try {
+      if (typeof gtag !== 'function') return;
+      var product = form.elements['product'];
+      var value = product && product.value ? String(product.value).trim().slice(0, 60) : 'not specified';
+      gtag('event', 'generate_lead', {
+        form_name: form.getAttribute('name') || 'inquiry',
+        form_page: location.pathname,
+        product_type: value,
+        lead_source: location.pathname === '/' ? 'homepage_quote_form' : 'contact_form'
+      });
+    } catch (e) {}
+  }
+
   function showSuccess(form) {
     var box = document.createElement('div');
     box.className = 'notice';
@@ -121,14 +139,16 @@
       // reset even though the submission has already been accepted.
       var sink = form.target ? document.querySelector('iframe[name="' + form.target + '"]') : null;
       if (sink && typeof form.submit === 'function') {
-        form.submit();
         try {
-          if (typeof gtag === 'function') {
-            gtag('event', 'form_submit', { form_name: 'inquiry', page_path: location.pathname });
-          }
-        } catch (e) {}
+          form.submit();
+        } catch (e) {
+          setBusy(false);
+          applyFallback(form, fallback);
+          return;
+        }
         setTimeout(function () {
           setBusy(false);
+          trackLead(form);
           showSuccess(form);
         }, 1600);
         return;
@@ -149,12 +169,8 @@
         signal: controller ? controller.signal : undefined
       }).then(function () {
         setBusy(false);
+        trackLead(form);
         showSuccess(form);
-        try {
-          if (typeof gtag === 'function') {
-            gtag('event', 'form_submit', { form_name: 'inquiry', page_path: location.pathname });
-          }
-        } catch (e) {}
       }).catch(function () {
         setBusy(false);
         applyFallback(form, fallback);
