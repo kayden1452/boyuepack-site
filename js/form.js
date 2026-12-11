@@ -115,9 +115,28 @@
       if (fallback) fallback.style.display = 'none';
       setBusy(true);
 
+      // Preferred path: post the form into the hidden iframe named in the form's
+      // target attribute. The visitor never leaves the page, we do not have to
+      // wait for (or depend on) the relay's response, which on some networks is
+      // reset even though the submission has already been accepted.
+      var sink = form.target ? document.querySelector('iframe[name="' + form.target + '"]') : null;
+      if (sink && typeof form.submit === 'function') {
+        form.submit();
+        try {
+          if (typeof gtag === 'function') {
+            gtag('event', 'form_submit', { form_name: 'inquiry', page_path: location.pathname });
+          }
+        } catch (e) {}
+        setTimeout(function () {
+          setBusy(false);
+          showSuccess(form);
+        }, 1600);
+        return;
+      }
+
+      // Fallback: background fetch with an abort timer.
       var controller = window.AbortController ? new AbortController() : null;
       var timer = controller ? setTimeout(function () { controller.abort(); }, TIMEOUT_MS) : null;
-      // Let the visitor know it is still working before the fallback appears.
       var slowHint = setTimeout(function () {
         if (btn && busy) btn.textContent = 'Still sending…';
       }, 5000);

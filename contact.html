@@ -136,7 +136,7 @@
 
       <div class="form-wrap">
         <!-- Form backend: FormSubmit. Endpoint already activated; the alias below routes inquiries to manager@boyuepackaging.com and keeps the address out of the page source. -->
-        <form action="https://formsubmit.co/338a3b5851685d4c3dbb15969843465a" method="POST" enctype="multipart/form-data" data-ajax="1">
+        <form action="https://formsubmit.co/338a3b5851685d4c3dbb15969843465a" method="POST" enctype="multipart/form-data" data-ajax="1" target="bp-sink">
           <input type="hidden" name="_subject" value="New inquiry from Boyue Pack website">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://boyuepackaging.com/contact.html?sent=1">
@@ -260,6 +260,7 @@
             The direct channel reaches us fastest.
           </div>
         </form>
+          <iframe name="bp-sink" title="Form submission" style="display:none;width:0;height:0;border:0" aria-hidden="true" tabindex="-1"></iframe>
       </div>
     </div>
   </section>
@@ -398,7 +399,7 @@
   </a>
   <script src="js/main.js"></script>
   <script src="js/inquiry.js"></script>
-  <script src="js/form.js?v=4"></script>
+  <script src="js/form.js?v=5"></script>
   <script src="js/track.js?v=2"></script>
 </body>
 </html>
