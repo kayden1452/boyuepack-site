@@ -1,82 +1,76 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Regenerate sitemap.xml from the HTML files actually present on disk.
+"""Regenerate sitemap.xml from the HTML files that actually exist on disk.
 
-Only indexable pages are listed: every page carries `<meta name="robots" content="index...">`
-and a canonical pointing at itself. Run on every push so the sitemap cannot drift.
+Rules
+- Only real, indexable pages: no noindex meta, canonical must point at the page
+  itself, 404 / monitor / internal test pages are skipped.
+- <loc> always uses the canonical apex domain.
+- <lastmod> comes from the last git commit that touched the file, so it reflects
+  reality instead of "today". Pages with no git history simply get no lastmod.
+- Non-HTML assets (images, CSS, JS, XML) are never listed.
 """
 import glob
-import os
 import re
-from datetime import date
+import subprocess
+import xml.sax.saxutils as sx
 
 SITE = "https://boyuepackaging.com"
-TODAY = date.today().isoformat()
 
-# pages that rank above the rest; everything else gets the default priority
-PRIORITY = {
-    "index.html": ("1.0", "weekly"),
-    "products.html": ("0.9", "weekly"),
-    "stand-up-pouches.html": ("0.9", "monthly"),
-    "coffee-bags.html": ("0.9", "monthly"),
-    "pet-food-bags.html": ("0.9", "monthly"),
-    "spout-pouches.html": ("0.9", "monthly"),
-    "retort-pouches.html": ("0.9", "monthly"),
-    "8-side-seal-bags.html": ("0.9", "monthly"),
-    "digital-printing-packaging.html": ("0.8", "monthly"),
-    "gravure-printing-packaging.html": ("0.8", "monthly"),
-    "printed-roll-film.html": ("0.8", "monthly"),
-    "contact.html": ("0.8", "monthly"),
-    "manufacturing.html": ("0.7", "monthly"),
-    "about.html": ("0.6", "monthly"),
-    "quality.html": ("0.6", "monthly"),
-}
-DEFAULT = ("0.7", "monthly")
-# buying guides sit one level below the product pages
-GUIDES = (
-    "coffee-bag-material-guide.html",
-    "retort-pouch-structure-guide.html",
-    "pet-food-packaging-barrier-guide.html",
-    "pouch-type-selection-guide.html",
-    "stand-up-vs-flat-bottom.html",
-)
+# Never list these, even if they carry a canonical tag.
+EXCLUDE = {"404.html", "monitor.html", "thank-you.html"}
+EXCLUDE_PREFIX = ("_", "test-", "tmp-")
+
+
+def git_last_modified(path):
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", path],
+            capture_output=True, text=True, check=False,
+        ).stdout.strip()
+        return out or None
+    except Exception:
+        return None
 
 
 def indexable(path):
-    head = open(path, encoding="utf-8").read()
-    m = re.search(r'<meta name="robots" content="([^"]*)"', head)
-    if m and "noindex" in m.group(1):
+    html = open(path, encoding="utf-8").read()
+    m = re.search(r'<meta[^>]+name="robots"[^>]+content="([^"]*)"', html, re.I)
+    if m and "noindex" in m.group(1).lower():
         return False
-    return '<link rel="canonical"' in head
+    if 'http-equiv="refresh"' in html.lower():
+        return False
+    return '<link rel="canonical"' in html
+
+
+def page_url(name):
+    return SITE + "/" if name == "index.html" else "%s/%s" % (SITE, name)
 
 
 def main():
-    pages = [p for p in sorted(glob.glob("*.html")) if indexable(p)]
+    files = [p for p in sorted(glob.glob("*.html")) if p not in EXCLUDE]
+    files = [p for p in files if not p.startswith(EXCLUDE_PREFIX)]
+    pages = [p for p in files if indexable(p)]
     if "index.html" in pages:
         pages.remove("index.html")
         pages.insert(0, "index.html")
-    rows = []
+
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p in pages:
-        loc = SITE + "/" if p == "index.html" else "%s/%s" % (SITE, p)
-        pri, freq = PRIORITY.get(p, DEFAULT)
-        if p in GUIDES:
-            pri, freq = "0.8", "monthly"
-        rows.append(
-            "  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq>"
-            "<priority>%s</priority></url>" % (loc, TODAY, freq, pri)
-        )
-    xml = (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "\n".join(rows)
-        + "\n</urlset>\n"
-    )
-    with open("sitemap.xml", "w", encoding="utf-8") as f:
-        f.write(xml)
-    print("sitemap.xml written with %d urls" % len(rows))
-    missing = [p for p in os.listdir(".") if p.endswith(".html") and p not in pages]
-    if missing:
-        print("NOT indexable (excluded):", ", ".join(sorted(missing)))
+        loc = sx.escape(page_url(p), {'"': "&quot;"})
+        lm = git_last_modified(p)
+        if lm:
+            lines.append("  <url><loc>%s</loc><lastmod>%s</lastmod></url>" % (loc, lm))
+        else:
+            lines.append("  <url><loc>%s</loc></url>" % loc)
+    lines.append("</urlset>")
+    with open("sitemap.xml", "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
+    print("sitemap.xml written with %d urls" % len(pages))
+    skipped = [p for p in glob.glob("*.html") if p not in pages]
+    if skipped:
+        print("excluded:", ", ".join(sorted(skipped)))
 
 
 if __name__ == "__main__":
