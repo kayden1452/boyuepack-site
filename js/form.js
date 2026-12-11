@@ -1,13 +1,17 @@
-/* BOYUE PACK — inquiry form submit state and stall fallback.
- * Static site (GitHub Pages) posts to a third-party form relay. This script:
- *  - disables the submit button and shows a "Sending…" state to prevent double sends,
- *  - starts a watchdog: if the browser has not left the page within the timeout,
- *    the relay is likely slow or unreachable, so a direct email / WhatsApp fallback
- *    pre-filled with everything the visitor already typed is shown.
- * Delivery still goes through the form backend; this file does not send mail itself.
+/* BOYUE PACK — inquiry form submission.
+ *
+ * Why this file exists: the site is static (GitHub Pages) and posts to a
+ * third-party form relay. A plain HTML form makes the browser navigate to that
+ * relay, and on some networks that top-level navigation dies (connection reset)
+ * so the visitor sees a hang even though the submission reached the relay.
+ *
+ * This script submits in the background with fetch() instead, keeps the visitor
+ * on the page, and only falls back to a pre-filled email / WhatsApp message when
+ * the request genuinely fails. If JavaScript is unavailable the form still posts
+ * natively to the same endpoint.
  */
 (function () {
-  var WATCHDOG_MS = 15000;
+  var TIMEOUT_MS = 25000;
 
   var LABELS = {
     name: 'Name',
@@ -40,7 +44,7 @@
       var v = fieldValue(form, key);
       if (!v) return;
       var label = LABELS[key];
-      if (seen[label]) return; // skip when two fields map to the same label
+      if (seen[label]) return;
       seen[label] = true;
       lines.push(label + ': ' + v);
     });
@@ -74,39 +78,66 @@
     fallback.style.display = '';
   }
 
+  function showSuccess(form) {
+    var box = document.createElement('div');
+    box.className = 'notice';
+    box.style.borderLeftColor = '#25a765';
+    box.innerHTML = '<strong>Inquiry received.</strong> Thank you — we will reply from ' +
+      'manager@boyuepackaging.com within one business day (Qingdao time). ' +
+      'If you need us sooner, message <a href="https://wa.me/8615318723890?text=Hi%2C%20I%27ve%20just%20sent%20an%20enquiry%20through%20your%20website.">WhatsApp +86 15318723890</a>.';
+    form.parentNode.insertBefore(box, form);
+    form.style.display = 'none';
+    box.scrollIntoView({ block: 'center' });
+  }
+
   var forms = document.querySelectorAll('form[action*="formsubmit.co"]');
 
   Array.prototype.forEach.call(forms, function (form) {
+    if (form.getAttribute('data-ajax') !== '1') return;
+
     var btn = form.querySelector('button[type="submit"]');
     var fallback = document.getElementById('form-fallback');
     var originalLabel = btn ? btn.textContent.trim() : 'Send Inquiry';
-    var timer = null;
+    var busy = false;
 
-    function clearWatchdog() {
-      if (timer) { clearTimeout(timer); timer = null; }
+    function setBusy(state) {
+      busy = state;
+      if (!btn) return;
+      btn.disabled = state;
+      btn.textContent = state ? 'Sending…' : originalLabel;
     }
 
-    form.addEventListener('submit', function () {
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Sending…';
-      }
+    form.addEventListener('submit', function (ev) {
+      if (busy) { ev.preventDefault(); return; }
+      if (!window.fetch || !window.FormData) return; // let the browser post natively
+      ev.preventDefault();
+
       if (fallback) fallback.style.display = 'none';
-      clearWatchdog();
+      setBusy(true);
 
-      timer = setTimeout(function () {
-        // Still on the same page after the watchdog window: the relay likely stalled.
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = originalLabel;
-        }
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, TIMEOUT_MS) : null;
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        mode: 'no-cors',
+        credentials: 'omit',
+        signal: controller ? controller.signal : undefined
+      }).then(function () {
+        setBusy(false);
+        showSuccess(form);
+        try {
+          if (typeof gtag === 'function') {
+            gtag('event', 'form_submit', { form_name: 'inquiry', page_path: location.pathname });
+          }
+        } catch (e) {}
+      }).catch(function () {
+        setBusy(false);
         applyFallback(form, fallback);
-      }, WATCHDOG_MS);
+      }).then(function () {
+        if (timer) clearTimeout(timer);
+      });
     }, false);
-
-    window.addEventListener('pagehide', clearWatchdog);
-    document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'hidden') clearWatchdog();
-    });
   });
 })();

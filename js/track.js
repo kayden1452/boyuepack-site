@@ -37,8 +37,20 @@
     (function (form) {
       form.addEventListener('submit', function (ev) {
         if (form.getAttribute('data-ga-tracked') === '1') return;
-        ev.preventDefault();
         form.setAttribute('data-ga-tracked', '1');
+        // AJAX-handled forms (data-ajax="1") send their own request in form.js;
+        // do not force a native page navigation here.
+        if (form.getAttribute('data-ajax') === '1') {
+          try {
+            gtag('event', 'form_submit', {
+              form_name: 'inquiry',
+              page_path: location.pathname,
+              transport_type: 'beacon'
+            });
+          } catch (e) {}
+          return;
+        }
+        ev.preventDefault();
         var sent = false;
         var proceed = function () {
           if (sent) return;
