@@ -67,6 +67,16 @@ def main():
     lines.append("</urlset>")
     with open("sitemap.xml", "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
+
+    # A real sitemap index so that /sitemap_index.xml is XML as well, instead of
+    # falling through to the HTML 404 page (a classic "Sitemap is HTML" cause).
+    index = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+             "  <sitemap><loc>%s/sitemap.xml</loc></sitemap>" % SITE,
+             "</sitemapindex>"]
+    with open("sitemap_index.xml", "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(index) + "\n")
+
     print("sitemap.xml written with %d urls" % len(pages))
     skipped = [p for p in glob.glob("*.html") if p not in pages]
     if skipped:
