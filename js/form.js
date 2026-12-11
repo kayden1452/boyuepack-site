@@ -11,7 +11,7 @@
  * natively to the same endpoint.
  */
 (function () {
-  var TIMEOUT_MS = 25000;
+  var TIMEOUT_MS = 12000;
 
   var LABELS = {
     name: 'Name',
@@ -117,6 +117,10 @@
 
       var controller = window.AbortController ? new AbortController() : null;
       var timer = controller ? setTimeout(function () { controller.abort(); }, TIMEOUT_MS) : null;
+      // Let the visitor know it is still working before the fallback appears.
+      var slowHint = setTimeout(function () {
+        if (btn && busy) btn.textContent = 'Still sending…';
+      }, 5000);
 
       fetch(form.action, {
         method: 'POST',
@@ -137,6 +141,7 @@
         applyFallback(form, fallback);
       }).then(function () {
         if (timer) clearTimeout(timer);
+        clearTimeout(slowHint);
       });
     }, false);
   });
