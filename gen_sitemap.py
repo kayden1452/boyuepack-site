@@ -11,6 +11,7 @@ Rules
 - Non-HTML assets (images, CSS, JS, XML) are never listed.
 """
 import glob
+import os
 import re
 import subprocess
 import xml.sax.saxutils as sx
@@ -48,7 +49,10 @@ def page_url(name):
 
 
 def main():
-    files = [p for p in sorted(glob.glob("*.html")) if p not in EXCLUDE]
+    # Root pages plus the case-studies sub-directory, which is part of the site
+    # and indexable in its own right.
+    all_pages = glob.glob("*.html") + glob.glob("case-studies/*.html")
+    files = [p for p in sorted(all_pages) if os.path.basename(p) not in EXCLUDE]
     files = [p for p in files if not p.startswith(EXCLUDE_PREFIX)]
     pages = [p for p in files if indexable(p)]
     if "index.html" in pages:
@@ -78,7 +82,7 @@ def main():
         f.write("\n".join(index) + "\n")
 
     print("sitemap.xml written with %d urls" % len(pages))
-    skipped = [p for p in glob.glob("*.html") if p not in pages]
+    skipped = [p for p in all_pages if p not in pages]
     if skipped:
         print("excluded:", ", ".join(sorted(skipped)))
 
