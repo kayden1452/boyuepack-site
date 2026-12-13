@@ -245,7 +245,7 @@ def snapshot(rows):
             <tbody>
 {body}            </tbody>
           </table>
-          <p style="margin-top:14px;font-size:13px;color:var(--muted);line-height:1.7">Client name, order volume, pricing and delivery dates are not published. Only the scope of work the client agreed to have described appears on this page.</p>
+          <p style="margin-top:14px;font-size:13px;color:var(--muted);line-height:1.7">Client name, trademark, contact details, order volume, pricing, delivery dates and client packaging files are not published. Only the scope of work the client agreed to have described appears on this page.</p>
         </div>'''
 
 
@@ -285,7 +285,7 @@ def cta(P, cparam, heading="Request a Similar Packaging Solution"):
     <div class="container">
       <div class="cta">
         <h2>{heading}</h2>
-        <p>Tell us the product, the pack weight and the market you sell into. We will come back with a structure, a dieline and an honest view of what your volume can carry.</p>
+        <p>Tell us the product, the pack weight and the market you sell into. We will come back with a packaging structure, an artwork route and an honest view of what your volume can carry.</p>
         <div class="hero-actions">
           <a class="btn white" href="mailto:{EMAIL}?subject=Request%20a%20similar%20packaging%20solution">Email {EMAIL}</a>
           <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.6)" href="{WA_LINK}" target="_blank" rel="noopener">WhatsApp {WA_NUM}</a>
@@ -318,45 +318,45 @@ def related(P, items):
 US = {
     "slug": "case-studies/usa-coffee-packaging.html",
     "sub": True,
-    "title": "Case Study: Coffee Bag Design &amp; Dieline Support, USA",
-    "desc": "How BOYUE PACK supported a US coffee brand with custom coffee bag design, production-ready dielines and bulk production of printed coffee bags.",
-    "h1": "Coffee Bag Design and Dieline Support for a US Coffee Brand",
-    "lead": "A US coffee brand needed printed bags built to its own artwork and fill weight. We supported the design stage and the dieline, then coordinated bulk production so the approved artwork went to press without being re-laid out.",
+    "title": "Case Study: Custom Coffee Packaging Design Support, USA",
+    "desc": "A US coffee brand project with BOYUE PACK: custom coffee packaging design support, packaging structure development, artwork preparation and commercial production coordination.",
+    "h1": "Custom Coffee Packaging Design Support for a US Coffee Brand",
+    "lead": "A US coffee brand needed bags that carry its own design at its own pack weight. BOYUE handled the packaging design support, the structure and the artwork preparation, then coordinated commercial production.",
     "cparam": "case-usa-coffee",
-    "subject": "Coffee bag project (USA case study)",
+    "subject": "Coffee packaging project (USA case study)",
     "og_image": SITE + "/images/case-studies/coffee-bags-usa.jpg",
-    "og_alt": "Coffee bag formats with valve and zipper, used as a structure reference for a US coffee packaging project",
+    "og_alt": "Standard coffee bag formats used as a structure reference, not a client project photograph",
     "img_base": "coffee-bags-usa",
-    "img_alt": "Stand-up, flat bottom and side gusset coffee bag formats with degassing valve used as a structure reference",
-    "caption": "Structure reference: coffee bag formats with valve and zipper. Photo shows production formats, not the client&#39;s finished artwork.",
+    "img_alt": "Stand-up, flat bottom and side gusset coffee bag formats with degassing valve, shown as a standard product reference",
+    "caption": "Stock product photograph of standard coffee bag formats. The artwork on the sample belongs to its owner and is not the client&#39;s design; this is a format reference, not a photograph of the client&#39;s project.",
     "snap": [
         ("Market", "United States (roasted coffee)"),
-        ("Scope of work", "Coffee bag design support, dieline support, bulk production"),
+        ("Public scope of work", "Custom Coffee Packaging Design Support · Packaging Structure Development · Artwork Preparation · Commercial Production Coordination"),
         ("Deliverable", "Printed coffee bags made to the brand&#39;s own artwork"),
-        ("What is withheld", "Client name, order volume, pricing, delivery dates"),
+        ("What is withheld", "Client name, trademark, contact details, order volume, pricing, delivery dates, and all client packaging files"),
     ],
     "background": """          <h2 class="section-title" style="font-size:24px">Project background</h2>
           <p>The brief did not start with a catalogue bag. A coffee brand with its own identity needed packaging that carries its own design, at a size that suits its pack weight, printed well enough to sit on a retail shelf next to competitors.</p>
-          <p>That makes two jobs, not one. Someone has to design the bag — where the logo, product copy, valve and legal panel sit — and someone has to turn that design into a dieline a printer and a filling line can actually use. BOYUE took both, then produced the bags in bulk.</p>
-          <p>Most of the risk in a coffee bag sits between those two jobs. Artwork that looks right on a flat screen lands on a fold, the valve drops into the seal area, or the back panel runs out of room for the legal text. Fixing a dieline costs a file edit; fixing it after print costs film.</p>""",
+          <p>That makes two jobs, not one. Someone has to design the pack — where the logo, product copy, valve and legal panel sit — and someone has to turn that design into a structure a printer and a filling line can actually work with. BOYUE took both, then produced the bags.</p>
+          <p>Most of the risk sits between those two jobs. Artwork that looks right on a flat screen lands on a fold, the valve ends up in the seal area, or the back panel runs out of room for the legal text. Those are structure decisions rather than design preferences, and they cost far less to settle before print than after it.</p>""",
     "need": [
-        "A bag structure chosen for its pack weight and shelf presentation, not a stock size",
-        "A production dieline so the brand&#39;s designer could place artwork at correct proportions, with folds, gusset and seal areas marked",
-        "An artwork check against print reality before files were locked",
-        "Bulk production that reproduced the approved colours and finishes across the run",
+        "<strong>Custom Coffee Packaging Design Support</strong> — format, panel layout and closure placement direction for a retail coffee pack",
+        "<strong>Packaging Structure Development</strong> — panel proportions, base depth, seal zones and valve or zipper positions defined so the pack prints and fills correctly",
+        "<strong>Artwork Preparation</strong> — the brand&#39;s artwork placed into the agreed structure, with print checks before files were released",
+        "<strong>Commercial Production Coordination</strong> — print route, production, inspection and export handled as one job",
     ],
     "steps": [
-        "<strong>Design review.</strong> We looked at the artwork the way a bag sees it: where the logo lands once the bag is filled, what happens across the bottom gusset, how much room the back panel really has.",
-        "<strong>Dieline development.</strong> A production dieline was issued with panel widths, seal areas, bleed and safe zones marked, so layout happened against known geometry instead of guesswork.",
-        "<strong>Artwork check.</strong> Resolution, colour build, barcode placement and legal panel position were reviewed before production files were released.",
-        "<strong>Bulk production.</strong> Printing, lamination, bag making and inspection coordinated with the manufacturing partner against the approved dieline and artwork.",
+        "<strong>Custom Coffee Packaging Design Support.</strong> We reviewed the artwork the way a bag sees it: where the logo lands once the bag is filled, what happens across the bottom gusset, how much room the back panel really has. The format recommendation followed from that.",
+        "<strong>Packaging Structure Development.</strong> The structure was fixed before anything else: panel proportions, base depth, seal areas and closure positions, agreed in writing.",
+        "<strong>Artwork Preparation.</strong> Artwork was laid into the agreed structure and checked for resolution, colour build, barcode placement and legal panel position before production files were released.",
+        "<strong>Commercial Production Coordination.</strong> Print route selected for the run length, then printing, lamination, bag making, inspection and export coordinated with the manufacturing partner against the approved structure and artwork.",
         "<strong>Pre-shipment inspection.</strong> Finished bags checked for print, seal integrity and bag structure before packing and export.",
     ],
     "value": [
-        "The brand holds one master dieline, so a repeat order starts from a known file instead of a fresh layout.",
-        "Because the dieline was settled before print, layout changes happened on screen rather than in production.",
-        "Design and production stayed with one contact, so nothing was lost in translation between the designer and the printer.",
-        "The same file set can move to a different print process later without redesigning the bag.",
+        "The brand keeps one approved packaging structure, so a repeat order starts from a known specification instead of a fresh layout.",
+        "Structure was settled before artwork, so layout changes happened on screen rather than in production.",
+        "Design and production stayed with one contact, so nothing was lost between the designer and the printer.",
+        "The same structure and artwork can move to a different print process later without redesigning the pack.",
     ],
     "body_mid": """  <section>
     <div class="container">
@@ -364,16 +364,16 @@ US = {
         <div>
           <span class="eyebrow dark">Why it matters</span>
           <h2 class="section-title" style="font-size:24px">A coffee bag is not a flat print</h2>
-          <p>A coffee bag folds. The bottom gusset collapses when the bag is filled, the top seal area carries the valve and zipper, and the front panel is the only part a shopper reads at arm&#39;s length. A dieline is the drawing that tells everyone — designer, printer, bag maker, filling line — exactly where those zones are.</p>
-          <p>When a brand supplies its own dieline, we still check it against our production before printing: panel widths that do not match the bag maker&#39;s tooling produce a bag that folds in the wrong place, and a logo placed inside the seal zone disappears under the heat seal.</p>
+          <p>A coffee bag folds. The bottom gusset collapses when the bag is filled, the top seal area carries the valve and zipper, and the front panel is the only part a shopper reads at arm&#39;s length. The packaging structure is what tells everyone — designer, printer, bag maker, filling line — where each of those zones begins and ends.</p>
+          <p>That structure is developed for the project and agreed before artwork is prepared. Get it right and the artwork lands where it was intended; get it wrong and the logo disappears into a heat seal or the legal text runs into the gusset.</p>
         </div>
         <div>
           <ul class="check-list">
-            <li>Dieline issued before artwork layout, not after</li>
-            <li>Valve and zipper positions agreed on the drawing</li>
-            <li>Legal and barcode panels checked for space</li>
+            <li>Structure agreed before artwork layout, not after</li>
+            <li>Valve and zipper positions fixed on the structure</li>
+            <li>Legal and barcode panels checked for usable space</li>
             <li>Colour target set per print process</li>
-            <li>Repeat orders reuse the approved file set</li>
+            <li>No client structure or artwork file published</li>
           </ul>
         </div>
       </div>
@@ -381,14 +381,14 @@ US = {
   </section>
 """,
     "faqs": [
-        ("Can you create the dieline if our designer has never made one for a pouch?",
-         "Yes. We issue a production dieline with panel sizes, gusset folds, seal areas and bleed marked, and your designer places artwork into it. If you already have a dieline from another supplier, we check it against our production before printing rather than running it as-is."),
+        ("What does custom coffee packaging design support include?",
+         "Direction on the bag format, panel layout, closure and valve placement, and a review of how your artwork will read on a filled pack. It is packaging design support — not a graphic design service for your brand identity, which stays with your own designer."),
+        ("What is packaging structure development?",
+         "Fixing the bag itself: panel proportions, base depth, seal zones and closure positions, so the pack prints, fills and stands as intended. The structure is developed for the client&#39;s project and remains confidential to that client."),
+        ("Can we download a packaging structure or dieline from this site?",
+         "No. Client packaging structures, unfolded drawings, artwork, design source files and print-ready files are confidential. Nothing of that kind is published on this site, offered for download, or stored in this website&#39;s public repository. For your own project we prepare those files for your production."),
         ("Do you print small coffee bag orders, or only bulk?",
-         "Both. Digital printing carries no cylinder cost, so short runs and several designs can go into production together. Gravure becomes the better route once a single design repeats in large volume, and the same dieline can move between the two."),
-        ("Will the printed bag match our brand colours?",
-         "Colour is matched against an approved proof or a physical sample before the run. Digital and gravure reproduce colour differently, so the target is set for the process being used rather than assumed to be identical."),
-        ("What happens if the artwork changes after the dieline is approved?",
-         "Layout changes are handled in the file and re-checked against the dieline before release. Changes that alter the bag structure itself — size, gusset depth, valve position — mean a new dieline, which is cheaper to do before production than after."),
+         "Both. Digital printing carries no cylinder cost, so short runs and several designs can go into production together. Gravure becomes the better route once a single design repeats in large volume, and the same structure and artwork can move between the two."),
     ],
     "related": [
         ("Custom coffee bags", "coffee-bags.html", "valve, zipper and barrier options for roasted coffee"),
@@ -401,44 +401,44 @@ US = {
 NL = {
     "slug": "case-studies/netherlands-coffee-packaging.html",
     "sub": True,
-    "title": "Case Study: Coffee Bag Dieline &amp; Design Support, Netherlands",
-    "desc": "A Netherlands coffee roaster needed a retail coffee bag built around its own label design: design support, a production dieline and printed bag production.",
-    "h1": "Coffee Bag Design Support and Production for a Netherlands Roaster",
-    "lead": "A roaster in the Netherlands was preparing its own retail coffee packs for the European market. The artwork existed; what was missing was a bag specification that would print and fill correctly, and a supply route a small roaster could actually carry.",
+    "title": "Case Study: Coffee Packaging Design Support, Netherlands",
+    "desc": "A Netherlands roaster project with BOYUE PACK: custom coffee packaging design support, packaging structure development, artwork preparation and commercial production coordination.",
+    "h1": "Coffee Packaging Design Support for a Netherlands Roaster",
+    "lead": "A roaster in the Netherlands was preparing retail coffee packs for the European market. The label design existed; what was missing was a packaging structure that would print and fill correctly, artwork prepared to fit it, and a production run a small roaster could carry.",
     "cparam": "case-netherlands-coffee",
-    "subject": "Coffee bag project (Netherlands case study)",
+    "subject": "Coffee packaging project (Netherlands case study)",
     "og_image": SITE + "/images/case-studies/digital-press-europe.jpg",
-    "og_alt": "Digital printing press used to produce short-run coffee bag artwork for a European roaster",
+    "og_alt": "Digital printing press used for short-run coffee packaging production, not a client project photograph",
     "img_base": "digital-press-europe",
-    "img_alt": "Digital press used for short-run coffee bag printing without cylinder cost",
+    "img_alt": "Digital press used for short-run coffee packaging printing without cylinder cost",
     "dims": (1600, 692),
-    "caption": "Production reference: digital printing equipment used for short-run coffee bag artwork.",
+    "caption": "Production equipment reference: digital printing used for short-run coffee packaging. No client artwork is shown.",
     "snap": [
         ("Market", "Netherlands (roasted coffee, European retail)"),
-        ("Scope of work", "Coffee bag design support, dieline support, printed bag production"),
-        ("Deliverable", "Retail coffee bags built around the roaster&#39;s existing label design"),
-        ("What is withheld", "Client name, order volume, pricing, delivery dates"),
+        ("Public scope of work", "Custom Coffee Packaging Design Support · Packaging Structure Development · Artwork Preparation · Commercial Production Coordination"),
+        ("Deliverable", "Retail coffee bags built around the roaster&#39;s own label design"),
+        ("What is withheld", "Client name, trademark, contact details, order volume, pricing, delivery dates, and all client packaging files"),
     ],
     "background": """          <h2 class="section-title" style="font-size:24px">Project background</h2>
-          <p>A small roaster usually arrives with a label design, not a bag design. The label was made for a flat surface: a logo, a product name, a roast level, maybe a tasting note. A coffee bag is a three-dimensional object with a front, a back, two sides and a bottom gusset, and European retail adds its own requirements — net weight, ingredients and storage, the producer&#39;s details, recycling marks and often more than one language.</p>
-          <p>The project was to take that label design and make it a bag: a structure matched to the pack weight, a dieline the artwork could be laid into, and a first production run at a volume a roaster of this size can sell through.</p>""",
+          <p>A small roaster usually arrives with a label design, not a bag design. The label was made for a flat surface: a logo, a product name, a roast level, maybe a tasting note. A coffee bag is a three-dimensional object with a front, a back, two sides and a bottom gusset, and European retail adds its own requirements — net weight, ingredients and storage, producer details, recycling marks and often more than one language.</p>
+          <p>The project was to take that label design and make it a bag: a structure matched to the pack weight, artwork prepared to fit that structure, and a first production run at a volume a roaster of this size can sell through.</p>""",
     "need": [
-        "A retail coffee bag sized to the actual pack weight rather than a stock dimension",
-        "Support turning a label design into a complete bag layout, including the back and gusset panels",
-        "A first order at a volume a small roaster can carry, without a large minimum",
-        "Packaging that ships to Europe as specified, so the artwork does not have to be rebuilt locally",
+        "<strong>Custom Coffee Packaging Design Support</strong> — format and panel direction for a European retail coffee pack",
+        "<strong>Packaging Structure Development</strong> — dimensions derived from pack weight and fill method, with seal zones and closure positions fixed",
+        "<strong>Artwork Preparation</strong> — the label design extended across front, back and gusset panels, with EU labelling accounted for",
+        "<strong>Commercial Production Coordination</strong> — print route chosen for a small first run, then production, inspection and export packing",
     ],
     "steps": [
-        "<strong>Specification first.</strong> Pack weight and shelf format were fixed before dimensions were proposed, so the bag was derived from the product rather than from a catalogue size.",
-        "<strong>Dieline and layout.</strong> Front, back and gusset panels laid out on a production dieline: brand block, product copy, net weight, barcode, legal and recycling information.",
-        "<strong>Digital first run.</strong> The initial production run used digital printing, so a small order did not carry cylinder cost and more than one design could be tested in the same batch.",
-        "<strong>Production and export packing.</strong> Printed, laminated, bagged, inspected and packed for the European destination.",
+        "<strong>Custom Coffee Packaging Design Support.</strong> Pack weight and shelf format were fixed first, then the bag format and panel direction were proposed from the product rather than from a catalogue size.",
+        "<strong>Packaging Structure Development.</strong> Panel proportions, gusset depth and seal areas were defined so the bag would stand, fill and print as intended at that weight.",
+        "<strong>Artwork Preparation.</strong> Front, back and gusset panels laid out: brand block, product copy, net weight, barcode, legal and recycling information, then checked before release.",
+        "<strong>Commercial Production Coordination.</strong> The first run used digital printing, so a small order carried no cylinder cost and more than one design could be tested in the same batch; printing, lamination, bagging, inspection and export packing followed.",
     ],
     "value": [
-        "The roaster owns a bag specification it can reorder against, with the artwork already fitted to it.",
-        "No local re-layout was needed at the destination: the bag was produced to the European retail requirement from the start.",
+        "The roaster owns an approved packaging specification it can reorder against, with the artwork already fitted to it.",
+        "No local re-layout was needed at the destination: the pack was produced to the European retail requirement from the start.",
         "A small first run made it possible to sell through the packaging before committing to a larger volume.",
-        "When volumes grow, the same dieline and artwork can move to gravure for a lower unit cost.",
+        "When volumes grow, the same structure and artwork can move to gravure for a lower unit cost.",
     ],
     "body_mid": """  <section>
     <div class="container">
@@ -447,15 +447,15 @@ NL = {
           <span class="eyebrow dark">Why it matters</span>
           <h2 class="section-title" style="font-size:24px">A European retail pack is a specification, not a size</h2>
           <p>Two roasters can ask for a &quot;500 g coffee bag&quot; and need different bags: different fill equipment, different shelf fixture, different legal panel. Sizing from the fill weight, the filling method and the retail format is what stops a bag from arriving too narrow to stand or too tall for the shelf.</p>
-          <p>The back panel is where small brands lose space. Net weight, ingredients, storage advice, producer details, recycling marks and a second language all compete for the same area. Planning that on the dieline, before print, is the difference between readable packaging and a sticker added at the last minute.</p>
+          <p>The back panel is where small brands lose space. Net weight, ingredients, storage advice, producer details, recycling marks and a second language all compete for the same area. Planning that on the structure, before print, is the difference between readable packaging and a sticker added at the last minute.</p>
         </div>
         <div>
           <ul class="check-list">
-            <li>Dimensions derived from pack weight and fill method</li>
+            <li>Structure sized from pack weight and fill method</li>
             <li>Back panel planned for EU labelling and recycling marks</li>
             <li>Short first run without cylinder cost</li>
-            <li>One dieline that can move to gravure later</li>
-            <li>Export packing prepared for the destination</li>
+            <li>Structure reusable for gravure later</li>
+            <li>No client structure or artwork file published</li>
           </ul>
         </div>
       </div>
@@ -465,12 +465,12 @@ NL = {
     "faqs": [
         ("Can you handle a small first order for a European roaster?",
          "Yes. Digital printing has no cylinder cost, so short runs are viable, and several designs can run together if you are testing variants. The route to gravure is available once one design repeats in volume."),
-        ("Can the same dieline be used for a different pack weight?",
-         "Not as-is. A dieline is tied to a bag size, and the size follows the fill weight. For a new weight the dimensions are recalculated, but the layout system, panel proportions and brand hierarchy can be carried over so the range still looks like one family."),
+        ("Does the same packaging structure work for a different pack weight?",
+         "Not as-is. The structure is tied to a bag size, and the size follows the fill weight. For a new weight the dimensions are recalculated, but the panel proportions and brand hierarchy can be carried over so the range still looks like one family."),
+        ("Can we get the packaging structure or artwork files for this project?",
+         "No. Client structures, unfolded drawings, artwork, design source files and print-ready files are confidential; they are not published on this site, not offered for download, and not stored in this website&#39;s public repository. For your own project, the equivalent files are prepared and delivered to you directly."),
         ("What shipping terms can you quote for the Netherlands?",
          "Terms are quoted per order and depend on volume and destination. Ask for the options that suit you — FOB, CIF or a delivered price — and we will quote against the actual specification instead of a generic rate."),
-        ("Do you need our label file, or do you design the bag too?",
-         "Either works. Most roasters send finished artwork and we build the bag layout around it; if the file is only a front label, we extend it across the panels and send it back for approval before production."),
     ],
     "related": [
         ("Custom coffee bags", "coffee-bags.html", "valve, zipper and barrier options for roasted coffee"),
@@ -484,7 +484,7 @@ AU = {
     "slug": "case-studies/australia-pet-packaging-multi-sku.html",
     "sub": True,
     "title": "Case Study: Multi-SKU Pet Packaging, Australia | BOYUE PACK",
-    "desc": "An Australian pet brand needed dozens of packaging SKUs produced as one consistent shelf family: BOYUE PACK standardised the dielines and sequenced production.",
+    "desc": "An Australian pet brand needed dozens of packaging SKUs produced as one consistent shelf family: BOYUE PACK standardised the packaging structures and sequenced production.",
     "h1": "Coordinating Dozens of Pet Packaging SKUs for an Australian Brand",
     "lead": "A pet products range is rarely one bag. It is formulas, sizes and variants — dozens of SKUs that have to look like one brand on the shelf and still be practical to print and fill. This project was about making that family behave.",
     "cparam": "case-australia-pet",
@@ -502,23 +502,23 @@ AU = {
     ],
     "background": """          <h2 class="section-title" style="font-size:24px">Project background</h2>
           <p>A pet brand with a broad range does not buy packaging one bag at a time; it buys a system. Every product needs its own bag, every bag needs its own artwork, and if each one is treated as a separate project the range drifts: logos sit at different heights, variant colours shift between runs, and the shelf stops reading as one brand.</p>
-          <p>The work here was consolidation before production. Dozens of SKUs were mapped, grouped and rebuilt on a shared set of dielines so that print, fill and reorder all followed one logic.</p>""",
+          <p>The work here was consolidation before production. Dozens of SKUs were mapped, grouped and rebuilt on a shared set of packaging structures so that print, fill and reorder all followed one logic.</p>""",
     "need": [
         "One visual system across dozens of SKUs, not dozens of individual designs",
-        "Bag sizes that cover the range without a unique dieline for every product",
+        "Bag sizes that cover the range without a unique structure for every product",
         "A print route that does not multiply cost by SKU",
         "Room to add a new variant later without redesigning the family",
     ],
     "steps": [
-        "<strong>SKU map.</strong> Every product and size combination listed and grouped by bag size family, so the range could be covered by a small set of dielines instead of one per SKU.",
-        "<strong>Dieline family.</strong> A standard dieline per size family, each with a fixed panel grid, fold positions and safe zones; all SKUs derive from those files.",
+        "<strong>SKU map.</strong> Every product and size combination listed and grouped by bag size family, so the range could be covered by a small set of structures instead of one per SKU.",
+        "<strong>Structure family.</strong> A standard packaging structure per size family, each with a fixed panel grid, fold positions and safe zones; all SKUs derive from those specifications.",
         "<strong>Design system on the bag.</strong> Where the logo, product name, variant colour, claims and legal panel sit, agreed once and applied everywhere, so a shopper recognises the brand before reading the product name.",
         "<strong>Print route per SKU.</strong> Digital printing for the short SKUs, where a cylinder per artwork would be wasted; gravure for the SKUs that repeat in volume.",
         "<strong>Production sequencing.</strong> SKUs produced in batches against the same standard, with colour targets set per print process so variants stayed consistent.",
     ],
     "value": [
         "The range reads as one brand on shelf instead of dozens of separate designs.",
-        "Adding a new SKU means placing artwork into an existing dieline, not starting a new packaging project.",
+        "Adding a new SKU means placing artwork into an existing structure, not starting a new packaging project.",
         "Cost stayed controlled by matching the print process to each SKU&#39;s volume rather than applying one method to all of them.",
         "Reorder files are already organised by size family, so repeat production is faster to release.",
     ],
@@ -529,14 +529,14 @@ AU = {
           <span class="eyebrow dark">Why it matters</span>
           <h2 class="section-title" style="font-size:24px">Dozens of SKUs is a coordination problem, not a printing problem</h2>
           <p>Printing one bag is straightforward. Printing forty that must look like siblings is where ranges lose coherence: each artwork is approved on its own, each run uses a slightly different colour target, and a year later the older SKUs no longer match the newer ones.</p>
-          <p>Consolidation fixes that upstream. Grouping SKUs into a few dieline families means the geometry is shared, the panel grid is shared, and only the artwork content changes between variants. The result is a range that can grow without being rebuilt.</p>
+          <p>Consolidation fixes that upstream. Grouping SKUs into a few structure families means the geometry is shared, the panel grid is shared, and only the artwork content changes between variants. The result is a range that can grow without being rebuilt.</p>
         </div>
         <div>
           <ul class="check-list">
-            <li>Size families instead of one dieline per product</li>
+            <li>Size families instead of one structure per product</li>
             <li>Shared panel grid across every variant</li>
             <li>Print process chosen per SKU volume</li>
-            <li>New variants added inside an existing dieline</li>
+            <li>New variants added inside an existing structure</li>
             <li>Consistent colour targets across the range</li>
           </ul>
         </div>
@@ -548,11 +548,11 @@ AU = {
         ("How many SKUs can you coordinate in one packaging system?",
          "There is no hard limit on the design side: what matters is grouping the SKUs into size families and agreeing the panel grid once. The practical constraint is production and packing — how the batches are sequenced and how the finished bags are separated and labelled for your warehouse."),
         ("Can every SKU have a different bag size?",
-         "Yes, but it is usually cheaper not to. Sizes are grouped into families so a handful of dielines covers the range; a genuinely unique size gets its own dieline, which is a deliberate decision rather than the default."),
+         "Yes, but it is usually cheaper not to. Sizes are grouped into families so a handful of structures covers the range; a genuinely unique size gets its own structure, which is a deliberate decision rather than the default."),
         ("Do small-volume SKUs have to use digital printing?",
          "Not automatically, but it is often the sensible route: digital avoids a cylinder cost per artwork, which is what makes a low-volume variant viable. A SKU that repeats in volume can move to gravure and keep the same design."),
         ("Can you add a new product to the range later?",
-         "Yes. If it fits an existing size family, the artwork goes into the agreed dieline and the family stays consistent. A new size means a new dieline, but it is built to the same panel grid so it still matches."),
+         "Yes. If it fits an existing size family, the artwork goes into the agreed structure and the family stays consistent. A new size means a new structure, but it is built to the same panel grid so it still matches. Client structures and artwork files are not published for any project."),
     ],
     "related": [
         ("Pet food bags", "pet-food-bags.html", "high-barrier bags with zipper for dry pet food"),
@@ -800,7 +800,7 @@ def case_page(d):
   <section>
     <div class="container">
       <div class="notice">
-        <strong>About this case study.</strong> BOYUE PACK publishes project scope, not client data. Company names, order quantities, prices, machine models and delivery dates are withheld at the client&#39;s request, and no technical values, test results or certifications are quoted here that were not part of the agreed scope. Photographs show production, materials or standard formats rather than a specific client&#39;s finished artwork.
+        <strong>About this case study.</strong> BOYUE PACK publishes project scope, not client data. Company names and trademarks, contact details, order quantities, prices, machine models and delivery dates are withheld at the client&#39;s request, and no technical values, test results or certifications are quoted here that were not part of the agreed scope. <strong>Client packaging files are never published:</strong> original dielines, unfolded drawings, artwork, design source files and print-ready files are confidential, are not offered for download, and are not stored in this website&#39;s public repository. Photographs show production equipment, materials or standard product formats rather than a specific client&#39;s finished artwork.
       </div>
     </div>
   </section>
@@ -816,14 +816,14 @@ def case_page(d):
 # ---------------------------------------------------------------- hub page
 
 HUB_CARDS = [
-    ("Coffee Bag Design &amp; Dieline Support", "United States", "coffee-bags-usa",
-     "A US coffee brand: design support, a production dieline, then bulk production of printed coffee bags.",
+    ("Custom Coffee Packaging Design Support", "United States", "coffee-bags-usa",
+     "A US coffee brand: packaging design support, structure development, artwork preparation and coordinated production.",
      "case-studies/usa-coffee-packaging.html"),
-    ("Coffee Packaging for a European Roaster", "Netherlands", "digital-press-europe",
-     "A Netherlands roaster: label design turned into a retail bag layout, dieline support, short-run production.",
+    ("Coffee Packaging Design Support", "Netherlands", "digital-press-europe",
+     "A Netherlands roaster: label design turned into a retail bag layout, structure development, short-run production.",
      "case-studies/netherlands-coffee-packaging.html"),
     ("Multi-SKU Pet Packaging", "Australia", "pet-packaging-australia",
-     "An Australian pet brand: dozens of SKUs consolidated onto shared dielines, then produced as one shelf family.",
+     "An Australian pet brand: dozens of SKUs consolidated onto shared packaging structures, then produced as one shelf family.",
      "case-studies/australia-pet-packaging-multi-sku.html"),
     ("Anti-Static PE for Powder Packaging", "Industrial application", "pe-film-lamination",
      "Anti-static PE material supplied for powder packaging, now in routine production use.",
@@ -838,7 +838,7 @@ def hub_page():
     P = ""
     url = SITE + "/case-studies.html"
     title = "Case Studies: Real Packaging Projects | BOYUE PACK"
-    desc = ("Five real BOYUE PACK projects: coffee bag design and dielines for US and Netherlands brands, multi-SKU pet "
+    desc = ("Five real BOYUE PACK projects: coffee packaging design support for US and Netherlands brands, multi-SKU pet "
             "packaging in Australia, anti-static PE for powder, and a Russian retort pouch and equipment package.")
     h1 = "Case Studies: Real Packaging Projects"
     page = {
@@ -871,7 +871,7 @@ def hub_page():
     body += header(P, "cases", "case-studies")
     body += hero(P, crumb(("Home", "/"), ("Case Studies", None)), h1,
                  "Five projects, described at the level our clients allowed us to publish: what was asked for, what we did, "
-                 "and what changed as a result. No client names, no order volumes, no invented numbers.")
+                 "and what changed as a result. No client names, no order volumes, no client packaging files, no invented numbers.")
 
     cards = ""
     for name, where, img, blurb, slug in HUB_CARDS:
@@ -905,13 +905,14 @@ def hub_page():
           <span class="eyebrow dark">How to read these</span>
           <h2 class="section-title" style="font-size:24px">Scope, not storytelling</h2>
           <p>Most packaging &quot;case studies&quot; are sales pages with numbers nobody can check. These are written to be useful to a buyer: what the problem actually was, what work was done, and what that work changed about the packaging.</p>
-          <p>That means the pages describe design support, dieline work, material selection, print route and production coordination — the things a buyer is actually choosing between when comparing suppliers. Where a project&#39;s commercial detail is confidential, the page says so instead of substituting a plausible figure.</p>
+          <p>That means the pages describe design support, structure development, material selection, print route and production coordination — the things a buyer is actually choosing between when comparing suppliers. Where a project&#39;s commercial detail is confidential, the page says so instead of substituting a plausible figure.</p>
         </div>
         <div>
           <ul class="check-list">
             <li>Client names withheld on request</li>
             <li>No order volumes, prices or dates published</li>
             <li>No technical values invented to fill a table</li>
+            <li>No client dielines, unfolded drawings, artwork or print files published</li>
             <li>Photos are production or format references, labelled as such</li>
             <li>Every claim traceable to the project scope</li>
           </ul>
@@ -930,8 +931,8 @@ def hub_page():
       <div class="grid">
         <div class="card">
           <div class="icon">📐</div>
-          <h3>Geometry before artwork</h3>
-          <p>A dieline that fixes panels, folds and seal zones first is cheaper than a beautiful layout that has to be rebuilt for production.</p>
+          <h3>Structure before artwork</h3>
+          <p>A packaging structure that fixes panels, folds and seal zones first is cheaper than a beautiful layout that has to be rebuilt for production.</p>
         </div>
         <div class="card">
           <div class="icon">🎯</div>
@@ -956,7 +957,11 @@ def hub_page():
       <div class="guide-wrap">
         <details class="faq-item">
           <summary>Are these real projects?</summary>
-          <div class="faq-body">Yes. Each page describes work BOYUE PACK carried out for a client: coffee bag design and dieline support in the US and the Netherlands, multi-SKU pet packaging in Australia, anti-static PE for powder packaging, and a retort pouch and equipment package in Russia. Client identities are withheld.</div>
+          <div class="faq-body">Yes. Each page describes work BOYUE PACK carried out for a client: coffee packaging design support in the US and the Netherlands, multi-SKU pet packaging in Australia, anti-static PE for powder packaging, and a retort pouch and equipment package in Russia. Client identities are withheld.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I download a dieline or the artwork of these projects?</summary>
+          <div class="faq-body">No. Client dielines, unfolded drawings, artwork, design source files and print-ready files are confidential. They are not published on this site, not offered for download and not stored in this website&#39;s public repository. What is public is the scope of work: packaging design support, structure development, artwork preparation and production coordination.</div>
         </details>
         <details class="faq-item">
           <summary>Why are there no order quantities or prices?</summary>
@@ -968,7 +973,7 @@ def hub_page():
         </details>
         <details class="faq-item">
           <summary>Can you do a similar project for us?</summary>
-          <div class="faq-body">That is what the enquiry form is for. Send the product, the pack weight, the market and the bag type you have in mind; we will answer with a structure, a dieline and a quote against your actual volume.</div>
+          <div class="faq-body">That is what the enquiry form is for. Send the product, the pack weight, the market and the bag type you have in mind; we will answer with a structure, an artwork route and a quote against your actual volume.</div>
         </details>
       </div>
     </div>
