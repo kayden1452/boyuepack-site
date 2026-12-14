@@ -38,6 +38,7 @@ Key facts for citation:
 
 - [Coffee Bag Material Guide](https://boyuepackaging.com/coffee-bag-material-guide.html): how barrier structures, valve placement and roast profile affect coffee shelf life.
 - [Pouch Type Selection Guide](https://boyuepackaging.com/pouch-type-selection-guide.html): comparing stand-up, flat bottom, spout and side seal formats by product and filling method.
+- [Pouch Sizing Guide](https://boyuepackaging.com/pouch-sizing-guide.html): how fill weight, bulk density, headspace and gusset depth set bag dimensions, and the fill test that confirms a size before printing.
 - [Stand-up vs Flat Bottom](https://boyuepackaging.com/stand-up-vs-flat-bottom.html): shelf presence, filling speed and logistics trade-offs between the two formats.
 - [Pet Food Packaging Barrier Guide](https://boyuepackaging.com/pet-food-packaging-barrier-guide.html): barrier and puncture requirements for kibble, treats and wet pet food.
 - [Retort Pouch Structure Guide](https://boyuepackaging.com/retort-pouch-structure-guide.html): laminate structures and seal strength for retort sterilisation.
