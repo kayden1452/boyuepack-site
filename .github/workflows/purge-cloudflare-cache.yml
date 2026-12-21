@@ -2,7 +2,12 @@ name: Purge Cloudflare Cache
 
 # 每次推送到 main，等本次提交的 Pages 构建完成后自动清理 Cloudflare 边缘缓存。
 # 接入 Cloudflare 后边缘缓存拉到 30 天，不清缓存访客会看到旧版。
-# 未配置 CF_API_TOKEN 时自动跳过，不报错、不影响部署。
+#
+# 注意（2026-12-21 核查）：boyuepackaging.com 当前 DNS 仍直接解析到 GitHub Pages
+# （185.199.x.x），并未经过 Cloudflare 代理，仓库也未配置 CF_API_TOKEN。
+# 因此本 workflow 目前每次都是"跳过"状态，job 仍显示成功——这是假绿灯。
+# 跳过时会写 step summary + warning，避免以后误以为缓存已清。
+# 要让清理真正生效：① DNS 切到 Cloudflare 代理（橙云）② 配置 CF_API_TOKEN。
 
 on:
   push:
@@ -25,7 +30,15 @@ jobs:
         run: |
           if [ -z "$CF_API_TOKEN" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "CF_API_TOKEN 未配置，跳过缓存清理（站点仍正常部署）"
+            echo "::warning title=Cloudflare purge skipped::CF_API_TOKEN 未配置，本次没有清理 Cloudflare 缓存"
+            {
+              echo "### Cloudflare 缓存清理：已跳过"
+              echo ""
+              echo "本次推送**没有**清理 Cloudflare 边缘缓存，原因：仓库未配置 \`CF_API_TOKEN\`。"
+              echo ""
+              echo "若站点已接入 Cloudflare，请到 Settings → Secrets and variables → Actions 添加 \`CF_API_TOKEN\`（权限需 Zone:Cache Purge + Zone:Read）。"
+              echo "若站点尚未接入 Cloudflare（当前 DNS 解析到 GitHub Pages），此跳过属正常，无需处理。"
+            } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
@@ -81,3 +94,22 @@ jobs:
           echo "purge success: $ok"
           jq -r '.errors[]?.message // empty' out.json | sed 's/^/error: /'
           [ "$ok" = "true" ] || exit 1
+
+      - name: Verify the site is actually served by Cloudflare
+        if: steps.chk.outputs.skip == 'false'
+        run: |
+          # purge 只对经过 Cloudflare 的流量有意义。取响应头里有没有 cf-cache-status，
+          # 没有就说明请求根本没走 Cloudflare，清缓存等于清了个寂寞。
+          hdr=$(curl -sI "https://boyuepackaging.com/?cb=$RANDOM" | tr 'A-Z' 'a-z')
+          if echo "$hdr" | grep -q "cf-cache-status"; then
+            echo "OK: 响应头含 cf-cache-status，站点经 Cloudflare 代理"
+            echo "### Cloudflare 缓存清理：已执行" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=Not behind Cloudflare::响应头没有 cf-cache-status，说明站点未经过 Cloudflare，本次 purge 无实际效果"
+            {
+              echo "### Cloudflare 缓存清理：已调用，但站点未经过 Cloudflare"
+              echo ""
+              echo "purge API 返回成功，但线上响应头没有 \`cf-cache-status\`，说明 80/443 流量没有经过 Cloudflare 代理，清理没有实际作用。"
+              echo "需要把 DNS 切换到 Cloudflare（橙云）后才会生效。"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
