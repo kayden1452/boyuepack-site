@@ -45,7 +45,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .hero-chips span{border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:5px 11px;font-size:12px;opacity:.92;white-space:nowrap}
 .hero-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 18px}
 .trust-stat{background:none;border:0;border-radius:0;padding:0;backdrop-filter:none}
-.trust-num{font-size:20px;font-weight:800;color:#fff;letter-spacing:.3px;margin-bottom:3px}
+.trust-num{font-size:20px;font-weight:800;color:#fff;letter-spacing:.3px;margin-bottom:8px}
 .trust-num span{display:block;font-size:13px;font-weight:700;color:#f3c9b0;margin:2px 0 0}
 .trust-stat p{font-size:12px;line-height:1.5;opacity:.88;margin:0}
 @media(max-width:640px){.hero-trust{grid-template-columns:1fr}}
