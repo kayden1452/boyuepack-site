@@ -17,6 +17,7 @@
     name: 'Name',
     company: 'Company',
     email: 'Email',
+    whatsapp: 'WhatsApp / Phone',
     country: 'Destination country',
     product: 'Product type',
     bag_size: 'Bag size',
