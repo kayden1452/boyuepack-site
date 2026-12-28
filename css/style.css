@@ -292,3 +292,124 @@ footer{background:var(--navy-dark);color:#cbd5e1;padding:48px 0 0;margin-top:48p
   .btn.sm{min-height:44px;padding:12px 20px;font-size:15px;display:inline-flex;align-items:center}
   .wa-float{bottom:16px;right:16px}
 }
+
+/* ---------- 2026-12-28 conversion + GEO layer ---------- */
+
+/* Trust strip under hero: four hard numbers */
+.trust-strip{background:var(--navy-dark);color:#eaf1f8;padding:22px 0}
+.trust-strip .container{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.trust-cell{padding:4px 18px 4px 0;border-right:1px solid rgba(255,255,255,.16)}
+.trust-cell:last-child{border-right:0}
+.trust-cell .tc-label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#9dc0df;font-weight:700;margin-bottom:6px}
+.trust-cell .tc-value{display:block;font-size:20px;font-weight:800;color:#fff;line-height:1.3}
+.trust-cell .tc-note{display:block;font-size:12px;color:#c3d6e6;margin-top:4px;line-height:1.5}
+
+/* Compliance chips */
+.compliance-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.compliance-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--navy);letter-spacing:.2px}
+.compliance-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+.compliance-note{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.6}
+.compliance-block{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-top:24px}
+.compliance-block h3{font-size:16px;color:var(--navy);margin-bottom:4px}
+
+/* Collapsible technical details inside the quote form */
+.form-extra{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:18px;padding:0}
+.form-extra>summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;font-size:14px;color:var(--navy-2);position:relative;padding-right:42px}
+.form-extra>summary::-webkit-details-marker{display:none}
+.form-extra>summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--orange);font-weight:800;line-height:1}
+.form-extra[open]>summary::after{content:"–"}
+.form-extra[open]>summary{border-bottom:1px solid var(--line)}
+.form-extra .form-extra-body{padding:16px 16px 4px}
+.form-hint{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.field-req{color:#c0392b;font-weight:700}
+
+/* Key takeaways / quick answer box for guides */
+.key-takeaways{background:linear-gradient(180deg,#FFF7F1,#fff);border:1px solid #F3D3BF;border-left:5px solid var(--orange);border-radius:14px;padding:22px 26px;margin:26px 0 30px}
+.key-takeaways h2,.key-takeaways h3{font-size:16px;letter-spacing:.4px;text-transform:uppercase;color:var(--orange-dark);margin:0 0 12px;font-weight:800}
+.key-takeaways ul{margin:0;padding:0}
+.key-takeaways li{position:relative;padding:7px 0 7px 22px;font-size:14.5px;color:var(--text);line-height:1.65}
+.key-takeaways li::before{content:"▸";position:absolute;left:2px;top:7px;color:var(--orange);font-weight:800}
+.key-takeaways p{font-size:14.5px;color:var(--text);line-height:1.7;margin:0}
+.quick-answer-label{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;color:#fff;background:var(--orange);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+
+/* Wide comparison tables that must not wrap awkwardly */
+.guide-content .guide-table{display:block;overflow-x:auto;white-space:normal}
+.guide-content .guide-table td:first-child,.guide-content .guide-table th:first-child{color:var(--navy);font-weight:700}
+.guide-content .guide-table tr:nth-child(even) td{background:#fbfcfe}
+
+/* Case study: challenge / solution / result */
+.cs-csr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0 6px}
+.cs-csr-card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff}
+.cs-csr-card .cs-step{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#fff;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.cs-csr-card.challenge .cs-step{background:#8a94a6}
+.cs-csr-card.solution .cs-step{background:var(--blue)}
+.cs-csr-card.result .cs-step{background:var(--orange)}
+.cs-csr-card h3{font-size:16px;color:var(--navy);margin-bottom:8px}
+.cs-csr-card p,.cs-csr-card li{font-size:14px;color:var(--muted);line-height:1.7}
+.cs-csr-card ul{padding-left:0}
+.cs-csr-card li{position:relative;padding-left:18px;margin-top:6px}
+.cs-csr-card li::before{content:"·";position:absolute;left:6px;top:0;font-weight:800;color:var(--orange)}
+.cs-metrics{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cs-metric{background:var(--soft-orange);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--navy);font-weight:700}
+
+/* Ads landing page: no site navigation, one job */
+.lp-body{background:#fff}
+.lp-header{background:rgba(15,42,68,.98);border-bottom:1px solid rgba(255,255,255,.12);position:static}
+.lp-header .container{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.lp-header .logo{color:#fff}
+.lp-header .logo span{color:var(--orange)}
+.lp-header .lp-contact{display:flex;gap:14px;align-items:center;font-size:14px}
+.lp-header .lp-contact a{color:#e6f0f8;font-weight:600}
+.lp-header .lp-contact .wa-btn{background:#25D366;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13.5px}
+.lp-hero{padding:34px 0 42px;color:#fff;background:linear-gradient(180deg,#0F2A44 0%,#163A5C 100%)}
+.lp-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:start}
+.lp-eyebrow{display:inline-block;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#ffd3bb;font-weight:800;margin-bottom:12px}
+.lp-hero h1{font-size:34px;line-height:1.2;color:#fff;margin-bottom:14px;letter-spacing:-.4px}
+.lp-lede{font-size:15.5px;color:#d7e5f1;line-height:1.75;margin-bottom:18px}
+.lp-pains{display:grid;gap:10px;margin:0 0 20px}
+.lp-pain{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#eaf3fa;line-height:1.6}
+.lp-pain b{color:#fff}
+.lp-pain .tick{color:#6be3a1;font-weight:800;flex:none}
+.lp-proof{display:flex;flex-wrap:wrap;gap:18px;border-top:1px solid rgba(255,255,255,.16);padding-top:16px;font-size:13px;color:#cfe0ee}
+.lp-proof b{color:#fff;display:block;font-size:17px}
+.lp-card{background:#fff;color:var(--text);border-radius:16px;padding:24px;box-shadow:0 18px 46px rgba(6,20,35,.35)}
+.lp-card h2{font-size:19px;color:var(--navy);margin-bottom:4px}
+.lp-card .lp-sub{font-size:12.5px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.lp-card label{font-size:13px}
+.lp-section .guide-table{display:block;overflow-x:auto;white-space:nowrap}
+.lp-card input,.lp-card select,.lp-card textarea{font-size:14.5px;padding:11px}
+.lp-card .form-row{margin-bottom:12px}
+.lp-wa-alt{display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.lp-wa-alt a{color:#128C7E;font-weight:800}
+.lp-section{padding:40px 0}
+.lp-section h2{font-size:24px;color:var(--navy);margin-bottom:8px}
+.lp-section .lp-section-sub{color:var(--muted);font-size:15px;margin-bottom:22px}
+.lp-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.lp-step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.lp-step .n{width:26px;height:26px;border-radius:50%;background:var(--soft-orange);color:var(--orange-dark);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.lp-step h3{font-size:15px;color:var(--navy);margin-bottom:6px}
+.lp-step p{font-size:13.5px;color:var(--muted);line-height:1.6}
+.lp-footer{background:var(--navy-dark);color:#c7d8e7;padding:22px 0;font-size:13px;text-align:center}
+.lp-footer a{color:#fff;font-weight:700}
+
+@media(max-width:960px){
+  .trust-strip .container{grid-template-columns:1fr 1fr;gap:16px}
+  .trust-cell{border-right:0}
+  .cs-csr{grid-template-columns:1fr}
+  .lp-grid{grid-template-columns:1fr}
+  .lp-steps{grid-template-columns:1fr 1fr}
+  .lp-hero h1{font-size:27px}
+}
+@media(max-width:760px){
+  .lp-header .lp-contact .lp-email{display:none}
+  .lp-header .logo{font-size:20px}
+  .lp-header .lp-contact .wa-btn{padding:8px 13px;font-size:13px}
+}
+@media(max-width:640px){
+  .trust-strip .container{grid-template-columns:1fr}
+  .lp-steps{grid-template-columns:1fr}
+  .lp-hero{padding:24px 0 32px}
+  .lp-hero h1{font-size:25px}
+  .lp-proof{gap:12px;font-size:12px}
+  .lp-proof b{font-size:15px}
+}

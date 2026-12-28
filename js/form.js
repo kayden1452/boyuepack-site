@@ -9,9 +9,17 @@
  * on the page, and only falls back to a pre-filled email / WhatsApp message when
  * the request genuinely fails. If JavaScript is unavailable the form still posts
  * natively to the same endpoint.
+ *
+ * 2026-12-28 changes:
+ *  - The "taking longer than expected" notice is hidden by default and only
+ *    appears when a submission is still unanswered after 8 s, or errors.
+ *  - A successful submission pushes generate_lead to dataLayer (GTM / Ads)
+ *    with product_type, quantity and country so high-value leads can be
+ *    separated from small sample requests.
  */
 (function () {
-  var TIMEOUT_MS = 12000;
+  var TIMEOUT_MS = 8000;      // show the direct-contact fallback after this
+  var SLOW_HINT_MS = 3500;    // only the button label changes before that
 
   var LABELS = {
     name: 'Name',
@@ -34,7 +42,8 @@
 
   function fieldValue(form, key) {
     var el = form.elements[key];
-    if (!el || !el.value) return '';
+    if (!el) return '';
+    if (!el.value) return '';
     return String(el.value).replace(/\s+/g, ' ').trim();
   }
 
@@ -52,7 +61,16 @@
     return lines.join('\n');
   }
 
-  function applyFallback(form, fallback) {
+  function fallbackBox(form) {
+    var sel = form.getAttribute('data-fallback');
+    if (sel) {
+      var el = document.querySelector(sel);
+      if (el) return el;
+    }
+    return document.getElementById('form-fallback');
+  }
+
+  function applyFallback(form, fallback, reason) {
     if (!fallback) return;
     var brief = buildBrief(form);
     var email = fieldValue(form, 'email');
@@ -76,6 +94,13 @@
       wa.href = 'https://wa.me/8615318723890?text=' + encodeURIComponent(text);
     }
 
+    var reasonEl = fallback.querySelector('[data-fallback-reason]');
+    if (reasonEl) {
+      reasonEl.textContent = reason === 'timeout' ?
+        'The request is taking longer than 8 seconds to send.' :
+        'The form could not reach our server.';
+    }
+
     fallback.style.display = '';
   }
 
@@ -84,16 +109,26 @@
   function trackLead(form) {
     if (form.getAttribute('data-lead-sent') === '1') return;
     form.setAttribute('data-lead-sent', '1');
+
+    var product = fieldValue(form, 'product') || 'not_specified';
+    var quantity = fieldValue(form, 'quantity') || 'not_specified';
+    var country = fieldValue(form, 'country') || fieldValue(form, 'market') || 'not_specified';
+    var page = location.pathname;
+    var payload = {
+      event: 'generate_lead',
+      form_name: form.getAttribute('name') || form.getAttribute('data-form-name') || 'inquiry',
+      product_type: product,
+      quantity: quantity,
+      country: country,
+      form_page: page,
+      lead_source: page === '/' ? 'homepage_quote_form'
+        : (page.indexOf('/lp-') === 0 ? 'ads_landing_page' : 'contact_form')
+    };
+    // No named Ads conversion label is configured for these forms, so the event
+    // goes to both the GTM dataLayer and the GA4 / AW stream.
     try {
-      if (typeof gtag !== 'function') return;
-      var product = form.elements['product'];
-      var value = product && product.value ? String(product.value).trim().slice(0, 60) : 'not specified';
-      gtag('event', 'generate_lead', {
-        form_name: form.getAttribute('name') || 'inquiry',
-        form_page: location.pathname,
-        product_type: value,
-        lead_source: location.pathname === '/' ? 'homepage_quote_form' : 'contact_form'
-      });
+      if (window.dataLayer) window.dataLayer.push(payload);
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', payload);
     } catch (e) {}
   }
 
@@ -102,7 +137,7 @@
     box.className = 'notice';
     box.style.borderLeftColor = '#25a765';
     box.innerHTML = '<strong>Inquiry received.</strong> Thank you — we will reply from ' +
-      'manager@boyuepackaging.com within one business day (Qingdao time). ' +
+      'manager@boyuepackaging.com within 12–24 business hours (Qingdao time). ' +
       'If you need us sooner, message <a href="https://wa.me/8615318723890?text=Hi%2C%20I%27ve%20just%20sent%20an%20enquiry%20through%20your%20website.">WhatsApp +86 15318723890</a>.';
     form.parentNode.insertBefore(box, form);
     form.style.display = 'none';
@@ -115,69 +150,60 @@
     if (form.getAttribute('data-ajax') !== '1') return;
 
     var btn = form.querySelector('button[type="submit"]');
-    var fallback = document.getElementById('form-fallback');
+    var fallback = fallbackBox(form);
     var originalLabel = btn ? btn.textContent.trim() : 'Send Inquiry';
     var busy = false;
 
-    function setBusy(state) {
+    function setBusy(state, label) {
       busy = state;
       if (!btn) return;
       btn.disabled = state;
-      btn.textContent = state ? 'Sending…' : originalLabel;
+      btn.textContent = label || (state ? 'Sending…' : originalLabel);
     }
 
     form.addEventListener('submit', function (ev) {
       if (busy) { ev.preventDefault(); return; }
-      if (!window.fetch || !window.FormData) return; // let the browser post natively
-      ev.preventDefault();
+      if (!window.fetch || !window.FormData || !window.AbortController) return; // native post
 
+      ev.preventDefault();
       if (fallback) fallback.style.display = 'none';
       setBusy(true);
 
-      // Preferred path: post the form into the hidden iframe named in the form's
-      // target attribute. The visitor never leaves the page, we do not have to
-      // wait for (or depend on) the relay's response, which on some networks is
-      // reset even though the submission has already been accepted.
-      var sink = form.target ? document.querySelector('iframe[name="' + form.target + '"]') : null;
-      if (sink && typeof form.submit === 'function') {
-        try {
-          form.submit();
-        } catch (e) {
-          setBusy(false);
-          applyFallback(form, fallback);
-          return;
-        }
-        setTimeout(function () {
-          setBusy(false);
-          trackLead(form);
-          showSuccess(form);
-        }, 1600);
-        return;
-      }
-
-      // Fallback: background fetch with an abort timer.
-      var controller = window.AbortController ? new AbortController() : null;
-      var timer = controller ? setTimeout(function () { controller.abort(); }, TIMEOUT_MS) : null;
+      var controller = new AbortController();
+      var settled = false;
       var slowHint = setTimeout(function () {
-        if (btn && busy) btn.textContent = 'Still sending…';
-      }, 5000);
+        if (busy) setBusy(true, 'Still sending…');
+      }, SLOW_HINT_MS);
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        try { controller.abort(); } catch (e) {}
+        setBusy(false);
+        applyFallback(form, fallback, 'timeout');
+      }, TIMEOUT_MS);
 
       fetch(form.action, {
         method: 'POST',
         body: new FormData(form),
         mode: 'no-cors',
         credentials: 'omit',
-        signal: controller ? controller.signal : undefined
+        redirect: 'follow',
+        signal: controller.signal
       }).then(function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        clearTimeout(slowHint);
         setBusy(false);
         trackLead(form);
         showSuccess(form);
       }).catch(function () {
-        setBusy(false);
-        applyFallback(form, fallback);
-      }).then(function () {
-        if (timer) clearTimeout(timer);
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
         clearTimeout(slowHint);
+        setBusy(false);
+        applyFallback(form, fallback, 'error');
       });
     }, false);
   });
