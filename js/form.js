@@ -149,7 +149,7 @@
     box.scrollIntoView({ block: 'center' });
   }
 
-  var forms = document.querySelectorAll('form[action*="formsubmit.co"]');
+  var forms = document.querySelectorAll('form[data-ajax="1"]');
 
   Array.prototype.forEach.call(forms, function (form) {
     if (form.getAttribute('data-ajax') !== '1') return;
