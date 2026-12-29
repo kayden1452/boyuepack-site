@@ -18,6 +18,11 @@
  *    separated from small sample requests.
  */
 (function () {
+  // Where the form actually posts. Two supported shapes:
+  //   {ok:true}            — self-hosted BOYUE endpoint (supports attachments)
+  //   {success:"true"}     — FormSubmit /ajax/ relay (no attachments)
+  // Switch by changing this one line.
+  var ENDPOINT = 'https://formsubmit.co/ajax/338a3b5851685d4c3dbb15969843465a';
   var TIMEOUT_MS = 8000;      // show the direct-contact fallback after this
   var SLOW_HINT_MS = 3500;    // only the button label changes before that
 
@@ -182,13 +187,24 @@
         applyFallback(form, fallback, 'timeout');
       }, TIMEOUT_MS);
 
-      fetch(form.action, {
+      var target = ENDPOINT || form.action;
+      fetch(target, {
         method: 'POST',
         body: new FormData(form),
-        mode: 'no-cors',
+        headers: { 'Accept': 'application/json' },
+        mode: 'cors',
         credentials: 'omit',
         redirect: 'follow',
         signal: controller.signal
+      }).then(function (res) {
+        return res.text().then(function (body) {
+          var data = null;
+          try { data = JSON.parse(body); } catch (e) {}
+          var accepted = res.ok && data &&
+            (data.ok === true || data.success === true || data.success === 'true');
+          if (!accepted) throw new Error('relay rejected');
+          return data;
+        });
       }).then(function () {
         if (settled) return;
         settled = true;
