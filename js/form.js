@@ -20,9 +20,9 @@
 (function () {
   // Where the form actually posts. Two supported shapes:
   //   {ok:true}            — self-hosted BOYUE endpoint (supports attachments)
-  //   {success:"true"}     — FormSubmit /ajax/ relay (no attachments)
+  //   {success:"true"}     — a third-party relay (no attachments)
   // Switch by changing this one line.
-  var ENDPOINT = 'https://formsubmit.co/ajax/338a3b5851685d4c3dbb15969843465a';
+  var ENDPOINT = 'https://43-129-27-113.sslip.io/form'; // self-hosted, supports attachments
   var TIMEOUT_MS = 8000;      // show the direct-contact fallback after this
   var SLOW_HINT_MS = 3500;    // only the button label changes before that
 
