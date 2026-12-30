@@ -139,7 +139,7 @@
         <!-- Form backend: FormSubmit. Endpoint already activated; the alias below routes inquiries to manager@boyuepackaging.com and keeps the address out of the page source. -->
         <form action="https://43-129-27-113.sslip.io/form" method="POST" enctype="multipart/form-data" data-ajax="1" data-fallback="#form-fallback" data-form-name="contact_page" target="bp-sink">
           <input type="hidden" name="_subject" value="New inquiry from Boyue Pack website">
-          <p style="font-size:13px;color:var(--muted);margin:0 0 4px">Name, email or WhatsApp, and a rough size or quantity are enough for a price. Everything else can wait until we reply.</p>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 4px">Your name, contact details and a short message are enough for us to reply with a quotation.</p>
 
           <div class="form-grid">
             <div class="form-row">
@@ -147,8 +147,8 @@
               <input type="text" id="name" name="name" required>
             </div>
             <div class="form-row">
-              <label for="company">Company Name <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
-              <input type="text" id="company" name="company">
+              <label for="company">Company *</label>
+              <input type="text" id="company" name="company" required>
             </div>
           </div>
 
@@ -158,105 +158,25 @@
               <input type="email" id="email" name="email" required>
             </div>
             <div class="form-row">
-              <label for="country">Country <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
-              <input type="text" id="country" name="country">
+              <label for="country">Country *</label>
+              <input type="text" id="country" name="country" required>
             </div>
-          </div>
-
-          <div class="form-row">
-            <label for="whatsapp">WhatsApp / Phone <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
-            <input type="tel" id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="e.g. +1 555 010 1234">
-            <p style="font-size:12px;color:var(--muted);margin-top:6px">Leave a WhatsApp number if you have one — it is usually faster than email for the first reply.</p>
-          </div>
-
-          <div class="form-row">
-            <label for="product">Product Type <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
-            <select id="product" name="product">
-              <option value="">Please select</option>
-              <option>Coffee Bags</option>
-              <option>Stand-up Pouches (Doypack)</option>
-              <option>Eight-Side Seal / Flat Bottom Bags</option>
-              <option>Shaped Pouches</option>
-              <option>Pet Food Bags</option>
-              <option>Spout Pouches</option>
-              <option>Paper-Plastic Composite Bags</option>
-              <option>Aluminum Foil Bags</option>
-              <option>Retort Pouches</option>
-              <option>Thermoforming Cup Film (PET/PE)</option>
-              <option>Foil Lidding Film (PET/AL)</option>
-              <option>Tea Packaging Pouches</option>
-              <option>Yin-Yang Bags</option>
-              <option>Slider Zipper Bags</option>
-              <option>Other</option>
-            </select>
           </div>
 
           <div class="form-grid">
             <div class="form-row">
-              <label for="size">Bag Size <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
-              <input type="text" id="size" name="size" placeholder="e.g. 150 × 220 mm, 250 g, 15 kg">
+              <label for="tel">Tel <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
+              <input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +1 555 010 1234">
             </div>
             <div class="form-row">
-              <label for="quantity">Order Quantity <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
-              <input type="text" id="quantity" name="quantity" placeholder="e.g. 1,000 pcs / 5,000 pcs">
-            </div>
-            <div class="form-row">
-              <label for="designs">Number of Designs <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
-              <input type="text" id="designs" name="designs" placeholder="e.g. 1 design, or 4 SKUs / flavors">
+              <label for="whatsapp">WhatsApp *</label>
+              <input type="tel" id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" required placeholder="e.g. +1 555 010 1234">
             </div>
           </div>
 
           <div class="form-row">
-            <label for="material">Material Structure <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
-            <select id="material" name="material">
-              <option value="">Please select (or describe in requirements)</option>
-              <option>PET / PE</option>
-              <option>PET / ALU / PE</option>
-              <option>PET / ALU / RCPP (Retort)</option>
-              <option>NY / PE</option>
-              <option>Kraft / PET / PE</option>
-              <option>Kraft / PET / ALU / PE</option>
-              <option>PLA / PBAT Biodegradable</option>
-              <option>Other / Not sure, need advice</option>
-            </select>
-          </div>
-
-          <div class="form-grid">
-            <div class="form-row">
-              <label for="thickness">Thickness <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
-              <input type="text" id="thickness" name="thickness" placeholder="e.g. 100 µm total, or PET12/PE80">
-            </div>
-            <div class="form-row">
-              <label for="market">Target Market <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
-              <input type="text" id="market" name="target_market" placeholder="e.g. Germany / USA / UAE">
-            </div>
-          </div>
-
-          <div class="form-row">
-            <label for="printing">Printing Requirements <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
-            <select id="printing" name="printing">
-              <option value="">Please select</option>
-              <option>Digital printing (short run, small quantity)</option>
-              <option>Gravure printing (large volume)</option>
-              <option>Not sure, please advise</option>
-            </select>
-          </div>
-
-          <div class="form-row">
-            <label for="requirements">Additional Requirements <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span></label>
-            <textarea id="requirements" name="requirements" placeholder="Product content, features (zipper, spout, valve, window, handle), artwork, colors, target market, lead time, etc."></textarea>
-          </div>
-
-          <div class="form-grid">
-            <div class="form-row">
-              <label for="artwork">Artwork Upload</label>
-              <input type="file" id="artwork" name="attachment" accept=".pdf,.ai,.eps,.psd,.jpg,.jpeg,.png,.zip">
-              <p style="font-size:12px;color:var(--muted);margin-top:6px">Optional. PDF, AI, EPS, PSD, JPG, PNG or ZIP up to 10 MB. You can also send files by email or WhatsApp.</p>
-            </div>
-            <div class="form-row">
-              <label for="expected">Expected Order Date</label>
-              <input type="text" id="expected" name="expected_order_date" placeholder="e.g. March 2027, or as soon as possible">
-            </div>
+            <label for="requirements">Message *</label>
+            <textarea id="requirements" name="requirements" required placeholder="Tell us the product, bag size, quantity, material preference, destination country and any features (zipper, spout, valve, artwork), etc."></textarea>
           </div>
 
           <button type="submit" class="btn orange">Send Inquiry</button>
@@ -408,7 +328,7 @@
   </a>
   <script src="js/main.js"></script>
   <script src="js/inquiry.js"></script>
-  <script src="js/form.js?v=10"></script>
+  <script src="js/form.js?v=11"></script>
   <script src="js/track.js?v=4"></script>
 </body>
 </html>
