@@ -268,6 +268,29 @@ footer{background:var(--navy-dark);color:#cbd5e1;padding:48px 0 0;margin-top:48p
 .wa-float:hover{transform:scale(1.08)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
 
+
+/* ---------- 2027-01-02 mobile anti-misclick layer ---------- */
+/* 移动端隐藏 WhatsApp 悬浮球：GDN/YouTube 误触流量会误碰该按钮并自动发出 "Hi" */
+@media(max-width:960px){
+  .wa-float{display:none!important}
+}
+/* 移动端底部「获取报价」条，代替 WhatsApp 悬浮球，导流到询盘表单 */
+.mquote{display:none}
+@media(max-width:960px){
+  .mquote{display:flex;align-items:center;justify-content:center;position:fixed;left:12px;right:12px;bottom:12px;
+    height:48px;border-radius:12px;background:var(--orange);color:#fff;font-weight:700;font-size:15px;
+    text-decoration:none;z-index:70;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  .mquote:active{transform:scale(.99)}
+  body{padding-bottom:64px}
+}
+/* 联系页移动端：表单排在信息卡之前 */
+@media(max-width:960px){
+  .contact-container{display:flex;flex-direction:column}
+  .contact-container .form-wrap{order:-1;max-width:100%}
+  .contact-container .contact-info{order:0}
+  .contact-container .notice{order:1}
+}
+
 /* Responsive */
 @media(max-width:960px){
   .grid,.prod-grid,.value-grid,.quality-grid,.cert-gallery{grid-template-columns:repeat(2,1fr)}
